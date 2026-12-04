@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Portal Presentasi Pembangunan — GBI Tebing Tinggi Jambi</title>
+  <style>
+    :root { --bg:#070d19; --card:#111c30; --border:#23334f; --accent:#10b981; --sky:#38bdf8; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: radial-gradient(circle at top, #0f293a 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; padding: 18px 14px 36px; }
+    .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .hero-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .hero-body { padding: 16px 18px 18px; }
+    .badge { display: inline-block; background: rgba(16,185,129,.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,.4); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: .03em; margin-bottom: 8px; }
+    h1 { font-size: 21px; font-weight: 800; line-height: 1.25; }
+    .lead { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    @media(min-width:560px){ .stats { grid-template-columns: repeat(4, 1fr); } }
+    .st { background: rgba(15,23,42,.7); border: 1px solid #1e293b; border-radius: 10px; padding: 9px 10px; }
+    .st b { display: block; font-size: 14px; color: #6ee7b7; }
+    .st span { font-size: 11px; color: var(--muted); }
+
+    .sec-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #7dd3fc; padding: 4px 2px 0; }
+    .menu { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    @media(min-width:580px){ .menu { grid-template-columns: 1fr 1fr; } }
+    .btn-card { display: flex; align-items: flex-start; gap: 13px; background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 15px; text-decoration: none; color: inherit; transition: .18s ease; }
+    .btn-card:hover, .btn-card:active { border-color: var(--accent); transform: translateY(-2px); background: #162540; }
+    .btn-card.primary { border-color: rgba(16,185,129,.65); background: linear-gradient(135deg, rgba(16,185,129,.16), rgba(17,28,48,.95)); }
+    .btn-card.sky { border-color: rgba(56,189,248,.55); background: linear-gradient(135deg, rgba(56,189,248,.13), rgba(17,28,48,.95)); }
+    .ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .btn-card h2 { font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .btn-card p { font-size: 12px; color: #cbd5e1; margin-top: 4px; line-height: 1.42; }
+    .tag { display: inline-block; margin-top: 7px; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(16,185,129,.18); color: #6ee7b7; }
+    .tag.sky { background: rgba(56,189,248,.18); color: #7dd3fc; }
+    .tag.amber { background: rgba(245,158,11,.18); color: #fcd34d; }
+
+    .tips { background: rgba(30,41,59,.65); border: 1px solid #334155; border-radius: 13px; padding: 13px 15px; font-size: 12.5px; color: #cbd5e1; line-height: 1.55; }
+    .tips b { color: #6ee7b7; }
+    .tips ul { margin-top: 6px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+    footer { text-align: center; font-size: 11.5px; color: #64748b; padding-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img class="hero-img" src="img/01_eksterior_utara_barat.jpg" alt="Gedung Baru GBI Tebing Tinggi Jambi" />
+      <div class="hero-body">
+        <span class="badge">PORTAL PANITIA PEMBANGUNAN • RAMAH HP</span>
+        <h1>Rencana Gedung Baru GBI Tebing Tinggi Jambi</h1>
+        <p class="lead">Gedung utama <b>15 × 40 m (Semi-2 Lantai)</b> di atas lahan total <b>2.545 m²</b>. Pilih menu di bawah untuk memutar model 3D, melihat denah ruangan, atau membuka presentasi 24 sudut ruangan langsung dari HP Anda.</p>
+        <div class="stats">
+          <div class="st"><b>470–636</b><span>Kursi Ibadah</span></div>
+          <div class="st"><b>±90–100</b><span>Anak SM (2 Lt)</span></div>
+          <div class="st"><b>±25 Mbl • 80+ Mtr</b><span>Parkir 2 Gerbang</span></div>
+          <div class="st"><b>2.545 m²</b><span>2 Bidang Tanah</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec-title">1. Model 3D Interaktif (Putar &amp; Zoom Pakai Jari di HP)</div>
+    <section class="menu">
+      <a class="btn-card primary" href="3d_gedung.html">
+        <div class="ico">🏛️</div>
+        <div>
+          <h2>3D Gedung Utama (15 × 40 m)</h2>
+          <p>Lihat bagian luar &amp; masuk ke seluruh ruangan dalam (Lobby, Ibadah, Panggung, Balkon, SM, Backstage).</p>
+          <span class="tag">Bisa Putar 360° &amp; Pindah Ruangan</span>
+        </div>
+      </a>
+      <a class="btn-card sky" href="3d_masterplan.html">
+        <div class="ico">🗺️</div>
+        <div>
+          <h2>3D Masterplan Tanah &amp; Parkir</h2>
+          <p>Lihat posisi gedung di tanah 2 bidang, Gerbang Timur 10m, Pintu Barat 7m, alur mobil/motor, &amp; Rumah Gembala.</p>
+          <span class="tag sky">Skala Asli 1:1 (Mobil &amp; Motor)</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="sec-title">2. Presentasi Visual &amp; Denah CAD Interaktif</div>
+    <section class="menu">
+      <a class="btn-card" href="presentasi_24_pov.html">
+        <div class="ico">🖼️</div>
+        <div>
+          <h2>Presentasi 24 POV Fotorealistis</h2>
+          <p>Geser kiri/kanan di layar HP untuk melihat wujud nyata 24 sudut ruangan dari luar sampai belakang.</p>
+          <span class="tag">24 Gambar Lengkap</span>
+        </div>
+      </a>
+      <a class="btn-card" href="denah_cad.html">
+        <div class="ico">📐</div>
+        <div>
+          <h2>Denah CAD 2D Interaktif</h2>
+          <p>Cek ukuran detail tiap lantai (Lt.1, Mezzanine, Lt.2, Peta Tapak) &amp; simulasi kapasitas kursi.</p>
+          <span class="tag sky">Zoom Bebas</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="sec-title">3. Dokumen PDF Ringkas (Simpan / Cetak / Kirim WA)</div>
+    <section class="menu">
+      <a class="btn-card" href="Denah_CAD_Ringkas_GBI_Tebing_Tinggi.pdf" target="_blank">
+        <div class="ico">📄</div>
+        <div>
+          <h2>PDF Denah, Kapasitas &amp; Alur</h2>
+          <p>Ringkasan sederhana 6 halaman (tanpa istilah teknis rumit) cocok dibaca cepat atau dicetak A4.</p>
+          <span class="tag amber">Ringan • 0,7 MB</span>
+        </div>
+      </a>
+      <a class="btn-card" href="Presentasi_24_POV_GBI_Tebing_Tinggi.pdf" target="_blank">
+        <div class="ico">📘</div>
+        <div>
+          <h2>PDF Presentasi Visual 24 POV</h2>
+          <p>25 halaman (1 foto besar per halaman tanpa terpotong) beserta kapasitas &amp; alur sederhana.</p>
+          <span class="tag amber">Ringan • 2,8 MB</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="tips">
+      <b>💡 Panduan Singkat Melihat 3D di HP:</b>
+      <ul>
+        <li><b>Geser 1 jari</b> di layar untuk memutar bangunan 360°.</li>
+        <li><b>Cubit 2 jari</b> untuk memperbesar (zoom in) atau memperkecil (zoom out).</li>
+        <li>Tekan tombol <b>☰</b> di pojok kiri atas untuk memilih sudut kamera ruangan secara instan.</li>
+        <li>Tekan tombol <b>← Menu Utama</b> di pojok kiri bawah kapan saja untuk kembali ke halaman ini.</li>
+      </ul>
+    </section>
+
+    <footer>GBI Tebing Tinggi — Tanjung Jabung Barat, Jambi • Paket Presentasi Panitia Pembangunan</footer>
+  </div>
+</body>
+</html>

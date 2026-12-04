@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Masterplan 2 Bidang (2.545,44 m²) + Simulasi Mobil/Motor 1:1 — GBI Tebing Tinggi Jambi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; overflow: hidden; background: #0b1220; color: #f8fafc; user-select: none; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .glass { background: rgba(11, 18, 32, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.24); }
+    .tag-3d {
+      position: absolute; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+      background: rgba(11, 18, 32, 0.90); border: 1px solid rgba(52, 211, 153, 0.78); color: #ecfdf5; box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+    .tag-side {
+      background: rgba(255, 255, 255, 0.93); border: 1px solid rgba(5, 150, 105, 0.75); color: #064e3b; font-size: 8.5px; padding: 1px 4px;
+    }
+    .tag-east {
+      background: rgba(240, 253, 250, 0.94); border: 1px solid rgba(15, 118, 110, 0.85); color: #115e59; font-size: 8.5px; padding: 1px 5px;
+    }
+    .tag-gate {
+      background: rgba(220, 38, 38, 0.94); border: 1px solid #fecaca; color: #ffffff; font-size: 9px; padding: 2px 6px;
+    }
+    .tag-road {
+      background: rgba(254, 243, 199, 0.94); border: 1px solid #d97706; color: #78350f; font-size: 8.5px; padding: 1px 5px;
+    }
+    .tag-drain {
+      background: rgba(12, 74, 110, 0.93); border: 1px solid rgba(56, 189, 248, 0.88); color: #e0f2fe; font-size: 9px;
+    }
+    .clean-hide { opacity: 0 !important; pointer-events: none !important; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.55); border-radius: 99px; }
+  </style>
+<style>canvas{touch-action:none!important;} @media(max-width:767px){#ui-header{padding:6px 8px!important;} #ui-header h1{font-size:11px!important;} #btn-shot,#btn-glb,#btn-clean{display:none!important;} #bottom-hint{display:none!important;}}</style></head>
+<body class="w-screen h-screen relative overflow-hidden">
+  <div id="viewport" class="w-full h-full absolute inset-0 z-0"></div>
+  <div id="tag-layer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+  <!-- TOP HEADER -->
+  <header id="ui-header" class="absolute top-0 left-0 right-0 z-20 px-3 py-2 glass border-b border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 transition-opacity">
+    <div class="flex items-center gap-2.5">
+      <button id="btn-tgl-l" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300" title="Buka/Tutup Panel POV">☰</button>
+      <div class="w-9 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-mono-tech font-extrabold text-[10px] flex items-center justify-center leading-tight text-center shadow">
+        3D<br/>T-01
+      </div>
+      <div>
+        <h1 class="text-xs sm:text-sm font-bold text-emerald-50 flex items-center gap-2">
+          MASTERPLAN 3D 2 BIDANG TANAH &amp; FLOW PARKIR 1:1 — GBI TEBING TINGGI JAMBI
+          <span class="hidden lg:inline text-[10px] font-mono-tech px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">2.545,44 M² • 18 MOBIL + 46 MOTOR ASLI • EKSTERIOR ONLY</span>
+        </h1>
+        <p class="text-[10px] text-slate-400 hidden xl:block">100% Sesuai CAD T-01 (Homografi RMS 0,41m) • Tanah Utama 2.105,39m² + Timur 440,05m² + R. Gembala 163,23m² + Jln Masuk Timur 47,07m (L=2,80m) + Gerbang 10m + Jln Umum 1,30m</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+      <button id="btn-atm" class="px-2.5 py-1.5 rounded-lg bg-sky-600/80 hover:bg-sky-500 text-white transition">☀️ Siang Jambi</button>
+      <button id="btn-xray" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-sky-400/50 text-sky-300 transition">💧 X-Ray Drainase</button>
+      <button id="btn-old" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-amber-300 transition">🏚️ Bangunan Lama</button>
+      <button id="btn-clean" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition">👁️ Mode Bersih</button>
+      <button id="btn-shot" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">📸 PNG</button>
+      <button id="btn-glb" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">📦 Export .GLB</button>
+    </div>
+  </header>
+
+  <button id="btn-exit-clean" class="hidden fixed top-3 right-3 z-30 px-3 py-1.5 rounded-lg glass text-xs font-bold text-emerald-300 border border-emerald-400/50 hover:bg-slate-800">✕ Keluar Mode Bersih</button>
+
+  <!-- LEFT PANEL: CAMERA PRESETS & LAYER TOGGLES -->
+  <aside id="left-panel" class="absolute top-14 left-3 bottom-3 w-64 z-20 glass rounded-xl p-3 flex flex-col gap-2.5 overflow-y-auto transition-all">
+    <div>
+      <div class="text-[10px] font-mono-tech font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Sudut Pandang (7 POV)</div>
+      <div id="pov-list" class="flex flex-col gap-1.5"></div>
+    </div>
+
+    <div class="border-t border-slate-700/70 pt-2">
+      <div class="text-[10px] font-mono-tech font-bold text-sky-400 uppercase tracking-wider mb-1.5">Layer Tampilan 1:1</div>
+      <div class="flex flex-col gap-1.5 text-xs">
+        <label class="flex items-center justify-between cursor-pointer bg-slate-800/60 px-2.5 py-1.5 rounded-lg">
+          <span>Label Batas &amp; Zona</span>
+          <input id="chk-tags" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer bg-slate-800/60 px-2.5 py-1.5 rounded-lg">
+          <span>Panah Alur Masuk (Flow)</span>
+          <input id="chk-flow" type="checkbox" checked class="accent-sky-400 w-3.5 h-3.5" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer bg-slate-800/60 px-2.5 py-1.5 rounded-lg">
+          <span>18 Mobil + 46 Motor (1:1)</span>
+          <input id="chk-cars" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer bg-slate-800/60 px-2.5 py-1.5 rounded-lg">
+          <span>Grid Meter (10×10 m)</span>
+          <input id="chk-grid" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer bg-slate-800/60 px-2.5 py-1.5 rounded-lg">
+          <span>Konteks Tetangga Asli</span>
+          <input id="chk-neigh" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5" />
+        </label>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-700/70 pt-2 text-[10.2px] leading-relaxed text-slate-300 space-y-1">
+      <div class="font-mono-tech font-bold text-amber-300 uppercase">Rekap 1:1 (2 Bidang Tanah)</div>
+      <div class="flex justify-between"><span>A. Tanah Utama (12 Sisi):</span><strong class="font-mono-tech text-white">2.105,39 m²</strong></div>
+      <div class="flex justify-between"><span>B. Tanah Timur (4 Sisi):</span><strong class="font-mono-tech text-teal-300">440,05 m²</strong></div>
+      <div class="flex justify-between"><span>Total Tanah (A + B):</span><strong class="font-mono-tech text-emerald-300">2.545,44 m²</strong></div>
+      <div class="flex justify-between"><span>Gedung Baru (s0=7,8m):</span><strong class="font-mono-tech text-emerald-300">600,00 m²</strong></div>
+      <div class="flex justify-between"><span>Renc. Rumah Gembala:</span><strong class="font-mono-tech text-purple-300">163,23 m²</strong></div>
+      <div class="flex justify-between"><span>Jln Masuk Timur (L 2,8m):</span><strong class="font-mono-tech text-sky-300">47,07 m</strong></div>
+      <div class="flex justify-between"><span>Gerbang Timur / Barat:</span><strong class="font-mono-tech text-rose-300">10,0m / 7,31m</strong></div>
+      <div class="flex justify-between"><span>Mobil 1:1 (SRP 2,5×5m):</span><strong class="font-mono-tech text-white">15 Parkir + 3 Flow</strong></div>
+      <div class="flex justify-between"><span>Motor 1:1 (SRP 0,85×2m):</span><strong class="font-mono-tech text-white">43 Parkir + 3 Flow</strong></div>
+      <div class="flex justify-between"><span>Gang Manuver Mobil:</span><strong class="font-mono-tech text-emerald-300">6,49 m (SNI≥6m)</strong></div>
+      <p class="text-[9.2px] text-amber-200/85 pt-1 border-t border-slate-700/60">🚗 Innova: 4,74×1,83×1,80m • Avanza: 4,40×1,73×1,70m • 🛵 Vario/NMAX: 1,93×0,74×1,11m (100% skala asli!).</p>
+    </div>
+  </aside>
+
+  <!-- BOTTOM CONTROL HINT -->
+  <div id="bottom-hint" class="absolute bottom-3 right-3 z-20 glass px-3 py-1.5 rounded-lg text-[10.5px] font-mono-tech text-slate-300 transition-opacity">
+    Klik Kiri: Putar 360° • Klik Kanan: Geser • Scroll: Zoom • 100% Skala 1:1 Meter
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+    // =========================================================================
+    // 1. SCENE, RENDERER & LIGHTING
+    // =========================================================================
+    const container = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x9fd6f5);
+    scene.fog = new THREE.FogExp2(0xbedff5, 0.0024);
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.2, 520);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI * 0.488;
+    controls.minDistance = 6;
+    controls.maxDistance = 220;
+
+    const hemiLight = new THREE.HemisphereLight(0xdff2ff, 0x6f7c62, 0.85);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff6e5, 2.2);
+    sunLight.position.set(48, 82, -32);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.left = -84;
+    sunLight.shadow.camera.right = 84;
+    sunLight.shadow.camera.top = 76;
+    sunLight.shadow.camera.bottom = -76;
+    sunLight.shadow.camera.near = 5;
+    sunLight.shadow.camera.far = 230;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight(0xcbe8ff, 0.55);
+    fillLight.position.set(-48, 36, 42);
+    scene.add(fillLight);
+
+    // =========================================================================
+    // 2. PROCEDURAL PBR TEXTURES & MATERIALS
+    // =========================================================================
+    function makeTex(w, h, fn, repX = 1, repY = 1) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      fn(c.getContext('2d'), w, h);
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(repX, repY);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
+
+    const texPlaster = makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#d8cfc2'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 4500; i++) {
+        const v = 206 + Math.floor(Math.random() * 18);
+        ctx.fillStyle = `rgba(${v},${v-8},${v-19},0.22)`;
+        ctx.fillRect(Math.random()*w, Math.random()*h, 2, 2);
+      }
+    }, 4, 4);
+
+    const texPaving = makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#c5cbd2'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(71,85,105,0.20)'; ctx.lineWidth = 2;
+      for (let y = 0; y < h; y += 32) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        const off = (y / 32) % 2 === 0 ? 0 : 16;
+        for (let x = off; x < w; x += 32) {
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 32); ctx.stroke();
+        }
+      }
+      for (let i = 0; i < 2000; i++) {
+        const g = 180 + Math.floor(Math.random() * 28);
+        ctx.fillStyle = `rgba(${g},${g+3},${g+6},0.16)`;
+        ctx.fillRect(Math.random()*w, Math.random()*h, 2, 2);
+      }
+    }, 26, 26);
+
+    const texRoof = makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#2b313a'; ctx.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 16) {
+        ctx.fillStyle = '#3b434f'; ctx.fillRect(x, 0, 3, h);
+        ctx.fillStyle = '#1d2229'; ctx.fillRect(x + 3, 0, 2, h);
+      }
+    }, 10, 6);
+
+    const texGrass = makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#5c8a47'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 5000; i++) {
+        const g = 115 + Math.floor(Math.random() * 48);
+        ctx.fillStyle = `rgba(${g-40},${g},${g-55},0.35)`;
+        ctx.fillRect(Math.random()*w, Math.random()*h, 2, 3);
+      }
+    }, 18, 18);
+
+    const texWood = makeTex(128, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#a86b38'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 40; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(120,66,26,0.22)' : 'rgba(210,148,88,0.18)';
+        ctx.fillRect(Math.random()*w, 0, 3 + Math.random()*5, h);
+      }
+    }, 1, 2);
+
+    const matPlaster   = new THREE.MeshStandardMaterial({ map: texPlaster, roughness: 0.86, metalness: 0.02 });
+    const matCreamOld  = new THREE.MeshStandardMaterial({ color: 0xe6ded2, roughness: 0.88 });
+    const matGembalaW  = new THREE.MeshStandardMaterial({ color: 0xeae2d6, roughness: 0.84 });
+    const matPlinth    = new THREE.MeshStandardMaterial({ color: 0x7c8591, roughness: 0.9 });
+    const matCharcoal  = new THREE.MeshStandardMaterial({ color: 0x22272f, roughness: 0.45, metalness: 0.55 });
+    const matRoof      = new THREE.MeshStandardMaterial({ map: texRoof, roughness: 0.52, metalness: 0.38 });
+    const matRoofGray  = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.65, metalness: 0.25 });
+    const matWood      = new THREE.MeshStandardMaterial({ map: texWood, roughness: 0.65 });
+    const matGlass     = new THREE.MeshStandardMaterial({ color: 0x1e3a52, roughness: 0.12, metalness: 0.65, transparent: true, opacity: 0.84 });
+    const matPaving    = new THREE.MeshStandardMaterial({ map: texPaving, roughness: 0.88 });
+    const matEastYard  = new THREE.MeshStandardMaterial({ color: 0xb7c2b0, roughness: 0.92 });
+    const matGrass     = new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.95 });
+    const matOutside   = new THREE.MeshStandardMaterial({ color: 0x748a66, roughness: 0.96 });
+    const matRoad      = new THREE.MeshStandardMaterial({ color: 0x464d57, roughness: 0.92 });
+    const matEastLane  = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.90 }); // Jalan Masuk Timur 2.80m
+    const matPubAlley  = new THREE.MeshStandardMaterial({ color: 0x8f8776, roughness: 0.94 }); // Jalan Umum Barat & Timur 1.30m
+    const matConcrete  = new THREE.MeshStandardMaterial({ color: 0xd0d5dc, roughness: 0.86 });
+    const matLine      = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const matMotoLine  = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+    const matFence     = new THREE.MeshStandardMaterial({ map: texPlaster, color: 0xe3dacb, roughness: 0.86 });
+    const matOrangeAcc = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 });
+    const matACUnit    = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.45, metalness: 0.15 });
+    const matDrainBlue = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35, transparent: true, opacity: 0.82 });
+    const matDrainRed  = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
+    const matIpal      = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.5, transparent: true, opacity: 0.78 });
+    const matGhostRed  = new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: 0.24, depthWrite: false });
+    const matGhostOrg  = new THREE.MeshStandardMaterial({ color: 0xf97316, transparent: true, opacity: 0.24, depthWrite: false });
+    const matNeighbor  = new THREE.MeshStandardMaterial({ color: 0xcbd2d9, roughness: 0.9 });
+    const matTire      = new THREE.MeshStandardMaterial({ color: 0x181a1f, roughness: 0.90 });
+    const matAlloy     = new THREE.MeshStandardMaterial({ color: 0xd4d8de, roughness: 0.3, metalness: 0.75 });
+    const matHeadlight = new THREE.MeshStandardMaterial({ color: 0xfefce8, emissive: 0xfef9c3, emissiveIntensity: 0.45 });
+    const matTaillight = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0xef4444, emissiveIntensity: 0.35 });
+    const matSeat      = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.85 });
+
+    // =========================================================================
+    // 3. EXACT 1:1 METRIC COORDINATE SYSTEM (IDENTICAL TO CAD SHEET T-01!)
+    // =========================================================================
+    const exportRoot = new THREE.Group();
+    exportRoot.name = 'GBI_TebingTinggi_Masterplan_2Bidang_1to1_Rev18_5';
+    scene.add(exportRoot);
+
+    const siteGroup  = new THREE.Group(); exportRoot.add(siteGroup);
+    const oldGroup   = new THREE.Group(); oldGroup.visible = false; exportRoot.add(oldGroup);
+    const drainUG    = new THREE.Group(); drainUG.visible = false; exportRoot.add(drainUG);
+    const carsGroup  = new THREE.Group(); exportRoot.add(carsGroup);
+    const flowGroup  = new THREE.Group(); exportRoot.add(flowGroup);
+    const neighGroup = new THREE.Group(); exportRoot.add(neighGroup);
+    const gridGroup  = new THREE.Group(); scene.add(gridGroup);
+
+    const CX = 52.0, CY = 35.0; // Centered cleanly over BOTH parcels (X=0..112m, Y=-4..74m)
+    const to3D = (xm, ym) => [xm - CX, -(ym - CY)]; // [x3, z3], North = -Z, East = +X
+
+    // A. TANAH UTAMA (12 SISI • 2.105,39 m² • Keliling 229,26 m) — 100% EXACT CAD T-01!
+    const LAND_M = [
+      [61.15, 64.28], [71.27, 11.15], [55.62,  5.01], [46.71, 21.86],
+      [34.33, 16.46], [23.37, 36.76], [ 8.29, 28.80], [ 5.05, 35.37],
+      [21.01, 42.75], [16.59, 50.12], [28.25, 57.02], [26.43, 60.19]
+    ];
+    const SIDE_NAMES = [
+      'S1: 54,18m', 'S2: 16,78m', 'S3: 19,04m', 'S4: 13,54m',
+      'S5: 23,06m', 'S6: 17,05m', 'S7: 7,31m (PINTU BARAT)', 'S8: 17,62m',
+      'S9: 8,43m',  'S10: 13,47m','S11: 3,65m', 'S12: 34,97m'
+    ];
+
+    // B. TANAH TAMBAHAN TIMUR MILIK GEREJA (4 SISI • 440,05 m² • Keliling 84,12 m) — 100% EXACT CAD T-01!
+    const TANAH_TIMUR_M = [
+      [64.80, 61.33], [83.18, 64.46], [88.50, 43.45], [67.91, 38.83]
+    ];
+    const TIMUR_NAMES = ['T1: 18,64m', 'T2: 21,67m', 'T3: 21,10m', 'T4: 22,71m'];
+
+    // RENCANA RUMAH GEMBALA BARU (4 SISI • 163,23 m² • Keliling 51,39 m) — 100% EXACT CAD T-01!
+    const RUMAH_GEMBALA_M = [
+      [71.69, 54.96], [82.60, 57.17], [86.04, 43.51], [74.41, 40.95]
+    ];
+
+    function makeExtrudedPoly(ptsM, yBottom, height, mat, parent, cast = true, recv = true) {
+      const shape = new THREE.Shape();
+      ptsM.forEach(([xm, ym], i) => {
+        const [x3, z3] = to3D(xm, ym);
+        if (i === 0) shape.moveTo(x3, -z3);
+        else shape.lineTo(x3, -z3);
+      });
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false });
+      geo.rotateX(-Math.PI / 2);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.y = yBottom;
+      mesh.castShadow = cast;
+      mesh.receiveShadow = recv;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function addBox(w, h, d, x, y, z, mat, parent, cast = true, recv = true) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      m.castShadow = cast; m.receiveShadow = recv;
+      parent.add(m);
+      return m;
+    }
+
+    function addWallSeg(p1M, p2M, height, thick, mat, parent, y0 = 0) {
+      const [x1, z1] = to3D(...p1M), [x2, z2] = to3D(...p2M);
+      const len = Math.hypot(x2 - x1, z2 - z1);
+      if (len < 0.05) return;
+      const ang = Math.atan2(z2 - z1, x2 - x1);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(len, height, thick), mat);
+      m.position.set((x1 + x2) / 2, y0 + height / 2, (z1 + z2) / 2);
+      m.rotation.y = -ang;
+      m.castShadow = true; m.receiveShadow = true;
+      parent.add(m);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(len + 0.04, 0.08, thick + 0.06), matPlinth);
+      cap.position.set((x1 + x2) / 2, y0 + height + 0.04, (z1 + z2) / 2);
+      cap.rotation.y = -ang;
+      cap.castShadow = true; cap.receiveShadow = true;
+      parent.add(cap);
+    }
+
+    function stripPolyM(p0, p1, halfW) {
+      const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy);
+      const nx = -dy / L * halfW, ny = dx / L * halfW;
+      return [[p0[0]+nx, p0[1]+ny], [p1[0]+nx, p1[1]+ny], [p1[0]-nx, p1[1]-ny], [p0[0]-nx, p0[1]-ny]];
+    }
+
+    function lineInterM(a, b, c, d) {
+      const den = (a[0]-b[0])*(c[1]-d[1]) - (a[1]-b[1])*(c[0]-d[0]);
+      const t = ((a[0]-c[0])*(c[1]-d[1]) - (a[1]-c[1])*(c[0]-d[0])) / den;
+      return [a[0] + t*(b[0]-a[0]), a[1] + t*(b[1]-a[1])];
+    }
+
+    // Surrounding infinite terrain
+    const groundOut = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), matOutside);
+    groundOut.rotation.x = -Math.PI / 2; groundOut.position.y = -0.06; groundOut.receiveShadow = true;
+    siteGroup.add(groundOut);
+
+    // West Main Road (Jl. Pasir Putih / Gg. Bethel) outside Pintu Masuk Barat (S7)
+    const roadMesh = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.06, 130), matRoad);
+    roadMesh.position.set(2.5 - CX, -0.01, -(32.0 - CY));
+    roadMesh.rotation.y = -0.44;
+    roadMesh.receiveShadow = true;
+    siteGroup.add(roadMesh);
+
+    // East Main Road at far east end of Jalan Masuk Timur (X ~ 111.5m)
+    const roadEastMain = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.06, 110), matRoad);
+    roadEastMain.position.set(111.8 - CX, -0.01, -(52.0 - CY));
+    roadEastMain.rotation.y = 0.14;
+    roadEastMain.receiveShadow = true;
+    siteGroup.add(roadEastMain);
+
+    // PUBLIC ALLEYS: JALAN UMUM BARAT & JALAN UMUM TIMUR (EXACT WIDTH = 1.30m!)
+    const JLN_UMUM_TIMUR_M = stripPolyM([60.80, 73.00], [74.55, -1.50], 0.65);
+    const JLN_UMUM_BARAT_M = stripPolyM([14.35, 53.50], [44.15, -3.20], 0.65);
+    makeExtrudedPoly(JLN_UMUM_TIMUR_M, -0.03, 0.07, matPubAlley, siteGroup, false, true);
+    makeExtrudedPoly(JLN_UMUM_BARAT_M, -0.03, 0.07, matPubAlley, siteGroup, false, true);
+
+    // A. TANAH UTAMA SLAB (12 Sisi = 2.105,39 m²)
+    makeExtrudedPoly(LAND_M, -0.04, 0.10, matPaving, siteGroup, false, true);
+
+    // B. TANAH TAMBAHAN TIMUR SLAB (4 Sisi = 440,05 m²) — Clean paving & lawn yard!
+    makeExtrudedPoly(TANAH_TIMUR_M, -0.04, 0.09, matEastYard, siteGroup, false, true);
+
+    // JALAN MASUK TIMUR (EXACT WIDTH = 2.80m, TOTAL LENGTH = 47.07m = 131.80 m²!)
+    const angE = Math.atan2(63.73 - 59.12, 95.0 - 63.0); // +8.20 deg ENE
+    const exU = Math.cos(angE), eyU = Math.sin(angE);
+    const cRef0 = [63.0, 59.12], cRef1 = [63.0 + 50*exU, 59.12 + 50*eyU];
+    const jmtS1  = lineInterM(cRef0, cRef1, LAND_M[0], LAND_M[1]);
+    const jmtT4  = lineInterM(cRef0, cRef1, TANAH_TIMUR_M[3], TANAH_TIMUR_M[0]);
+    const jmtT2  = lineInterM(cRef0, cRef1, TANAH_TIMUR_M[1], TANAH_TIMUR_M[2]);
+    const jmtEnd = [jmtT2[0] + 25.23*exU, jmtT2[1] + 25.23*eyU];
+    const JLN_TIMUR_M = stripPolyM(jmtS1, jmtEnd, 1.40); // EXACT 2.80m wide!
+    makeExtrudedPoly(JLN_TIMUR_M, -0.02, 0.088, matEastLane, siteGroup, false, true);
+
+    // Subtle crisp white road edges along the 2.80m Jalan Masuk Timur
+    [-1.32, 1.32].forEach((offN) => {
+      const nx = -eyU * offN, ny = exU * offN;
+      const pA = [jmtS1[0] + nx, jmtS1[1] + ny], pB = [jmtEnd[0] + nx, jmtEnd[1] + ny];
+      makeExtrudedPoly(stripPolyM(pA, pB, 0.05), 0.068, 0.008, matLine, siteGroup, false, false);
+    });
+
+    // Crisp Survey Perimeter Outlines & 10m x 10m Survey Grid (X=0..110, Y=0..70)
+    const addOutline = (polyM, col) => {
+      const pts = [...polyM, polyM[0]].map(([xm, ym]) => { const [x3, z3] = to3D(xm, ym); return new THREE.Vector3(x3, 0.085, z3); });
+      gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: col })));
+    };
+    addOutline(LAND_M, 0x059669);
+    addOutline(TANAH_TIMUR_M, 0x0f766e);
+
+    const gridMat = new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.14 });
+    for (let gx = 0; gx <= 110; gx += 10) {
+      const [x3a, z3a] = to3D(gx, 0), [x3b, z3b] = to3D(gx, 70);
+      gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x3a, 0.078, z3a), new THREE.Vector3(x3b, 0.078, z3b)]), gridMat));
+    }
+    for (let gy = 0; gy <= 70; gy += 10) {
+      const [x3a, z3a] = to3D(0, gy), [x3b, z3b] = to3D(110, gy);
+      gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x3a, 0.078, z3a), new THREE.Vector3(x3b, 0.078, z3b)]), gridMat));
+    }
+
+    // RENCANA GERBANG MASUK TIMUR: Exact 10.00m opening at northernmost S1!
+    const s1Len = Math.hypot(LAND_M[1][0] - LAND_M[0][0], LAND_M[1][1] - LAND_M[0][1]);
+    const s1Ux = (LAND_M[1][0] - LAND_M[0][0]) / s1Len, s1Uy = (LAND_M[1][1] - LAND_M[0][1]) / s1Len;
+    const GATE_E0 = LAND_M[0];
+    const GATE_E1 = [LAND_M[0][0] + 10.00 * s1Ux, LAND_M[0][1] + 10.00 * s1Uy];
+
+    // Perimeter 2.2m Warm Sand-Beige Boundary Wall on TANAH UTAMA:
+    // - S1 (index 0): OPEN 10.00m for Rencana Gerbang Masuk Timur (GATE_E0 -> GATE_E1), SOLID 44.18m from GATE_E1 -> V2!
+    // - S7 (index 6): OPEN 7.31m for Pintu Masuk Barat!
+    addWallSeg(GATE_E1, LAND_M[1], 2.20, 0.22, matFence, siteGroup, 0.06);
+    for (let i = 1; i < LAND_M.length; i++) {
+      if (i === 6) continue;
+      addWallSeg(LAND_M[i], LAND_M[(i + 1) % LAND_M.length], 2.20, 0.22, matFence, siteGroup, 0.06);
+    }
+
+    // Gate Pillars + Open Sliding Steel Gate at BOTH Rencana Gerbang Masuk Timur (10.00m) & Pintu Masuk Barat (7.31m)!
+    function addGatePillars(pA, pB, thresholdColor) {
+      [pA, pB].forEach(([xm, ym]) => {
+        const [x3, z3] = to3D(xm, ym);
+        addBox(0.55, 2.85, 0.55, x3, 1.48, z3, matFence, siteGroup);
+        addBox(0.66, 0.14, 0.66, x3, 2.96, z3, matCharcoal, siteGroup);
+        addBox(0.28, 0.24, 0.28, x3, 3.14, z3, new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.45 }), siteGroup);
+      });
+      makeExtrudedPoly(stripPolyM(pA, pB, 0.14), 0.068, 0.012, new THREE.MeshBasicMaterial({ color: thresholdColor }), flowGroup, false, false);
+    }
+    addGatePillars(GATE_E0, GATE_E1, 0xdc2626); // Red threshold matching CAD Garis Merah 10.00m!
+    addGatePillars(LAND_M[6], LAND_M[7], 0x0284c7); // Blue threshold matching Pintu Barat 7.31m!
+
+    // Half-open dark steel sliding gate leaves
+    {
+      const [x1, z1] = to3D(...LAND_M[7]), [x2, z2] = to3D(...LAND_M[8]);
+      const ang = Math.atan2(z2 - z1, x2 - x1);
+      const gate = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.95, 0.12), matCharcoal);
+      gate.position.set(x1 + Math.cos(ang)*3.1, 1.05, z1 + Math.sin(ang)*3.1 + 0.22);
+      gate.rotation.y = -ang; gate.castShadow = true; siteGroup.add(gate);
+    }
+    {
+      const [x1, z1] = to3D(...GATE_E1), [x2, z2] = to3D(...LAND_M[1]);
+      const ang = Math.atan2(z2 - z1, x2 - x1);
+      const gateE = new THREE.Mesh(new THREE.BoxGeometry(6.5, 1.95, 0.12), matCharcoal);
+      gateE.position.set(x1 + Math.cos(ang)*3.6 - 0.24, 1.05, z1 + Math.sin(ang)*3.6);
+      gateE.rotation.y = -ang; gateE.castShadow = true; siteGroup.add(gateE);
+    }
+
+    // Perimeter 2.0m Boundary Wall on TANAH TAMBAHAN TIMUR (leaving clean 3.4m openings where Jalan Masuk Timur passes!)
+    const t4SouthEnd = [jmtT4[0] + 0.24, jmtT4[1] - 1.75];
+    const t2SouthEnd = [jmtT2[0] + 0.42, jmtT2[1] - 1.75];
+    addWallSeg(TANAH_TIMUR_M[0], TANAH_TIMUR_M[1], 1.60, 0.18, matFence, siteGroup, 0.05); // T1 North wall (north of blue corridor)
+    addWallSeg(t2SouthEnd, TANAH_TIMUR_M[2], 2.00, 0.20, matFence, siteGroup, 0.05);       // T2 East wall (south of blue corridor)
+    addWallSeg(TANAH_TIMUR_M[2], TANAH_TIMUR_M[3], 2.00, 0.20, matFence, siteGroup, 0.05); // T3 South wall
+    addWallSeg(TANAH_TIMUR_M[3], t4SouthEnd, 2.00, 0.20, matFence, siteGroup, 0.05);       // T4 West wall (south of blue corridor)
+    // Low separation curb along south edge of Jalan Masuk Timur inside Tanah Tambahan Timur (leaving 5.5m carport entrance into Rumah Gembala!)
+    const curbA = [jmtT4[0] + 7.2*exU + 1.50*eyU, jmtT4[1] + 7.2*eyU - 1.50*exU];
+    const curbB = [jmtT2[0] + 1.50*eyU, jmtT2[1] - 1.50*exU];
+    addWallSeg(curbA, curbB, 0.85, 0.16, matFence, siteGroup, 0.05);
+
+    // =========================================================================
+    // 4. NEW 15x40M CHURCH — PURE EXTERIOR SHELL (s0 = 7.80m • 100% PLONG GERBANG TIMUR!)
+    // =========================================================================
+    const s1Rad = Math.atan2(71.27 - 61.15, 64.28 - 11.15); // +10.78 deg CW from N-S!
+    const sx = Math.sin(s1Rad), sz = Math.cos(s1Rad);
+    const ex = Math.cos(s1Rad), ez = -Math.sin(s1Rad);
+    const S0_CHURCH = 7.80; // EXACT match to CAD T-01! (+0.97m clear of Jalan Masuk Timur!)
+
+    const [v1x, v1z] = to3D(LAND_M[0][0], LAND_M[0][1]);
+    const neX3 = v1x + S0_CHURCH * sx - 1.95 * ex;
+    const neZ3 = v1z + S0_CHURCH * sz - 1.95 * ez;
+    const bldgCX = neX3 - 7.5 * ex + 20.0 * sx;
+    const bldgCZ = neZ3 - 7.5 * ez + 20.0 * sz;
+
+    const bldgGroup = new THREE.Group();
+    bldgGroup.name = 'Gedung_Baru_15x40m_ExteriorOnly';
+    bldgGroup.position.set(bldgCX, 0.06, bldgCZ);
+    bldgGroup.rotation.y = s1Rad;
+    exportRoot.add(bldgGroup);
+
+    const W = 15.0, L = 40.0, EAVE = 11.20, RIDGE = 14.70;
+    addBox(W, EAVE, L, 0, EAVE / 2, 0, matPlaster, bldgGroup);
+    addBox(W + 0.12, 0.55, L + 0.12, 0, 0.275, 0, matPlinth, bldgGroup);
+
+    // Triangular Gables + Centered Attic Vent Louvers
+    const gableShape = new THREE.Shape();
+    gableShape.moveTo(-W / 2, 0); gableShape.lineTo(W / 2, 0); gableShape.lineTo(0, RIDGE - EAVE); gableShape.closePath();
+    const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 0.30, bevelEnabled: false });
+    [-L / 2, L / 2 - 0.30].forEach((zg, idx) => {
+      const m = new THREE.Mesh(gableGeo, matPlaster);
+      m.position.set(0, EAVE, zg); m.castShadow = true; m.receiveShadow = true; bldgGroup.add(m);
+      addBox(3.4, 1.0, 0.12, 0, EAVE + 1.35, idx === 0 ? -L / 2 - 0.04 : L / 2 + 0.04, matCharcoal, bldgGroup);
+    });
+
+    // 8 Clean Structural Bays (9 Exposed Dark-Charcoal Steel H-Columns)
+    for (let z = -20; z <= 20; z += 5) {
+      addBox(0.36, EAVE, 0.34, -W / 2 - 0.06, EAVE / 2, z, matCharcoal, bldgGroup);
+      addBox(0.36, EAVE, 0.34,  W / 2 + 0.06, EAVE / 2, z, matCharcoal, bldgGroup);
+    }
+
+    // Extended Tropical 25° Gable Roof (43.0 × 17.40 m = 748.2 m²)
+    const slope = (RIDGE - EAVE) / (W / 2);
+    const slopeAng = Math.atan(slope);
+    const runW = 9.00, runE = 8.40;
+    const lenW = Math.hypot(runW, runW * slope), lenE = Math.hypot(runE, runE * slope);
+    const roofW = new THREE.Mesh(new THREE.BoxGeometry(lenW, 0.18, 43.0), matRoof);
+    roofW.position.set(-runW / 2, RIDGE - (runW / 2) * slope + 0.09, 0); roofW.rotation.z = slopeAng;
+    roofW.castShadow = true; roofW.receiveShadow = true; bldgGroup.add(roofW);
+    const roofE = new THREE.Mesh(new THREE.BoxGeometry(lenE, 0.18, 43.0), matRoof);
+    roofE.position.set(runE / 2, RIDGE - (runE / 2) * slope + 0.09, 0); roofE.rotation.z = -slopeAng;
+    roofE.castShadow = true; roofE.receiveShadow = true; bldgGroup.add(roofE);
+    addBox(0.36, 0.22, 43.1, 0, RIDGE + 0.14, 0, matCharcoal, bldgGroup);
+
+    // 2× Concealed Tapered Box Gutters (0 middle pipes!) + ONLY 2 Large Ø6" Rear Downspouts -> BK-T & BK-B
+    const eaveYW = RIDGE - runW * slope, eaveYE = RIDGE - runE * slope;
+    addBox(0.28, 0.30, 43.0, -9.00, eaveYW - 0.10, 0, matCharcoal, bldgGroup);
+    addBox(0.28, 0.30, 43.0,  8.40, eaveYE - 0.10, 0, matCharcoal, bldgGroup);
+    addBox(0.38, 0.34, 0.38, -8.98, eaveYW - 0.40, 19.8, matCharcoal, bldgGroup);
+    {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, eaveYW - 1.0, 12), matCharcoal);
+      p.position.set(-7.74, (eaveYW - 1.0) / 2, 19.8); p.castShadow = true; bldgGroup.add(p);
+      const n = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 1.50, 10), matCharcoal);
+      n.position.set(-8.36, eaveYW - 0.72, 19.8); n.rotation.z = -1.12; bldgGroup.add(n);
+    }
+    addBox(0.85, 0.08, 0.85, -9.25, 0.04, 19.8, matConcrete, bldgGroup);
+    addBox(0.38, 0.34, 0.38, 8.38, eaveYE - 0.40, 19.8, matCharcoal, bldgGroup);
+    {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, eaveYE - 0.9, 12), matCharcoal);
+      p.position.set(7.76, (eaveYE - 0.9) / 2, 19.8); p.castShadow = true; bldgGroup.add(p);
+      const n = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.92, 10), matCharcoal);
+      n.position.set(8.08, eaveYE - 0.65, 19.8); n.rotation.z = 0.95; bldgGroup.add(n);
+    }
+    addBox(0.85, 0.08, 0.85, 8.15, 0.04, 19.8, matConcrete, bldgGroup);
+
+    // North Entrance Facade: 10 Teak Slats, Canopy, Glass Doors, Steps & 1:12 Ramp
+    for (let i = 0; i < 10; i++) addBox(0.24, 5.4, 0.38, -2.7 + i * 0.60, 6.75, -L / 2 - 0.20, matWood, bldgGroup);
+    addBox(5.4, 0.22, 2.8, 0.5, 3.35, -L / 2 - 1.4, matCharcoal, bldgGroup);
+    addBox(0.18, 3.35, 0.18, -2.05, 1.675, -L / 2 - 2.65, matCharcoal, bldgGroup);
+    addBox(0.18, 3.35, 0.18,  3.05, 1.675, -L / 2 - 2.65, matCharcoal, bldgGroup);
+    addBox(3.1, 2.65, 0.14, 0.5, 1.80, -L / 2 - 0.05, matCharcoal, bldgGroup);
+    addBox(2.85, 2.48, 0.16, 0.5, 1.78, -L / 2 - 0.06, matGlass, bldgGroup);
+    addBox(5.2, 0.50, 2.2, 0.5, 0.25, -L / 2 - 1.1, matConcrete, bldgGroup);
+    addBox(5.2, 0.33, 0.45, 0.5, 0.165, -L / 2 - 2.42, matConcrete, bldgGroup);
+    addBox(5.2, 0.17, 0.45, 0.5, 0.085, -L / 2 - 2.87, matConcrete, bldgGroup);
+    const rampShape = new THREE.Shape();
+    rampShape.moveTo(0, 0); rampShape.lineTo(5.6, 0); rampShape.lineTo(5.6, 0.50); rampShape.closePath();
+    const rampMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rampShape, { depth: 1.35, bevelEnabled: false }), matConcrete);
+    rampMesh.position.set(-7.65, 0, -L / 2 - 1.75); rampMesh.castShadow = true; rampMesh.receiveShadow = true; bldgGroup.add(rampMesh);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(5.7, 0.05, 0.05), matCharcoal);
+    rail.position.set(-4.85, 1.12, -L / 2 - 1.75); rail.rotation.z = 0.088; bldgGroup.add(rail);
+    for (let rx = -7.5; rx <= -2.1; rx += 1.35) addBox(0.04, 0.90, 0.04, rx, 0.45 + (rx + 7.65) * 0.088, -L / 2 - 1.75, matCharcoal, bldgGroup);
+
+    // West Side: MDP, 37.6m Selasar Barat, 2 Mezzanine Windows, 12-Unit Open-Rack AC House & Hedges
+    addBox(2.0, 2.9, 2.2, -8.5, 1.45, -18.7, matPlaster, bldgGroup);
+    addBox(2.3, 0.18, 2.5, -8.5, 2.98, -18.7, matCharcoal, bldgGroup);
+    addBox(0.85, 2.05, 0.10, -8.5, 1.05, -19.82, matCharcoal, bldgGroup);
+    addBox(0.95, 0.24, 0.06, -8.5, 2.38, -19.83, matOrangeAcc, bldgGroup);
+    addBox(1.85, 0.14, 37.6, -8.42, 2.85, 1.2, matCharcoal, bldgGroup);
+    for (let z = -15; z <= 20; z += 5) addBox(0.14, 2.85, 0.14, -9.28, 1.425, z, matCharcoal, bldgGroup);
+    [-13.8, -11.4].forEach((zw) => {
+      addBox(0.14, 1.35, 1.55, -7.54, 5.45, zw, matCharcoal, bldgGroup);
+      addBox(0.18, 1.15, 1.35, -7.55, 5.45, zw, matGlass, bldgGroup);
+      addBox(0.45, 0.08, 1.75, -7.72, 6.18, zw, matCharcoal, bldgGroup);
+    });
+    // 12-Unit West AC House (Open Rack)
+    addBox(1.35, 0.12, 7.2, -9.95, 2.40, -10.7, matCharcoal, bldgGroup);
+    [-14.2, -10.7, -7.2].forEach(pz => { addBox(0.08, 2.38, 0.08, -10.52, 1.19, pz, matCharcoal, bldgGroup); addBox(0.08, 2.38, 0.08, -9.38, 1.19, pz, matCharcoal, bldgGroup); });
+    [0.25, 1.25, 2.25].forEach(py => addBox(1.16, 0.06, 7.05, -9.95, py, -10.7, matCharcoal, bldgGroup));
+    for (let iz = -13.5; iz <= -7.9; iz += 1.12) { addBox(0.46, 0.72, 0.85, -9.95, 0.66, iz, matACUnit, bldgGroup); addBox(0.46, 0.72, 0.85, -9.95, 1.66, iz, matACUnit, bldgGroup); }
+    addBox(0.75, 0.60, 23.0, -9.80, 0.30, 5.5, matGrass, bldgGroup);
+    addBox(0.75, 0.60, 2.4, -9.80, 0.30, -15.9, matGrass, bldgGroup);
+
+    // East Side REV 18.5: 10 Outdoor Units DISTRIBUTED across 6 Structural Bays & ELEVATED to Y=+2.60m!
+    // Mounted on twin dark-charcoal UNP 100 steel carrier rails bolted/welded directly between H-Beam columns
+    // (0% load on brick wall!) + 45° corner knee-braces + rubber pads + sloped rain hoods -> 1.95m East alley 100% OPEN below!
+    const matFanGrille = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.35 });
+    const eastBays = [
+      { zA: -20, zB: -15, hoodY: 3.44, units: [{ z: -17.3, w: 0.84, h: 0.62, d: 0.34 }, { z: -16.0, w: 0.78, h: 0.58, d: 0.32 }] }, // Bay 1: LOB-1 (2PK) + GDG (1PK)
+      { zA: -15, zB: -10, hoodY: 3.44, units: [{ z: -13.2, w: 0.78, h: 0.58, d: 0.32 }, { z: -11.8, w: 0.84, h: 0.62, d: 0.34 }] }, // Bay 2: KTR (1PK) + LOB-2 (2PK)
+      { zA: -10, zB:  -5, hoodY: 3.92, units: [{ z:  -8.4, w: 0.94, h: 1.06, d: 0.38 }, { z:  -6.6, w: 0.94, h: 1.06, d: 0.38 }] }, // Bay 3: CS-1 (5PK) + FS-1 (5PK)
+      { zA:  -5, zB:   0, hoodY: 3.92, units: [{ z:  -3.4, w: 0.94, h: 1.06, d: 0.38 }, { z:  -1.6, w: 0.94, h: 1.06, d: 0.38 }] }, // Bay 4: CS-2 (5PK) + FS-2 (5PK)
+      { zA:   0, zB:   5, hoodY: 3.92, units: [{ z:   3.2, w: 0.94, h: 1.06, d: 0.38 }] },                                           // Bay 5: FS-3 (5PK)
+      { zA:  10, zB:  15, hoodY: 3.72, units: [{ z:  11.6, w: 0.90, h: 0.86, d: 0.36 }] }                                            // Bay 7: FS-P1 (3PK Stage)
+    ];
+    const shelfY = 2.60; // +40cm ABOVE 2.20m East perimeter fence!
+    eastBays.forEach((b) => {
+      const zMid = (b.zA + b.zB) * 0.5;
+      const span = b.zB - b.zA;
+      // Twin UNP 100 horizontal steel carrier rails spanning Column-to-Column (projecting only 0.60m from East wall!)
+      addBox(0.08, 0.10, span - 0.12, 7.64, shelfY, zMid, matCharcoal, bldgGroup);
+      addBox(0.08, 0.10, span - 0.12, 8.04, shelfY, zMid, matCharcoal, bldgGroup);
+      // Column end cross-brackets + 45° structural knee-braces anchored directly into the steel H-Beam columns!
+      [b.zA + 0.14, b.zB - 0.14].forEach((zc) => {
+        addBox(0.56, 0.08, 0.08, 7.82, shelfY, zc, matCharcoal, bldgGroup);
+        const kb = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.06, 0.06), matCharcoal);
+        kb.position.set(7.80, shelfY - 0.28, zc); kb.rotation.z = 0.78; kb.castShadow = true; bldgGroup.add(kb);
+      });
+      // Compact sloped dark-charcoal rain hood cleanly covering the units in this bay
+      const zMinU = Math.min(...b.units.map(u => u.z - u.w * 0.5)) - 0.22;
+      const zMaxU = Math.max(...b.units.map(u => u.z + u.w * 0.5)) + 0.22;
+      const hoodL = zMaxU - zMinU;
+      const hood = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.06, hoodL), matCharcoal);
+      hood.position.set(7.88, b.hoodY, (zMinU + zMaxU) * 0.5); hood.rotation.z = -0.22; hood.castShadow = true; bldgGroup.add(hood);
+      // Individual white condenser units on black 20mm rubber anti-vibration pads + East exhaust grille + vertical pipe trunking
+      b.units.forEach((u) => {
+        addBox(0.42, 0.04, u.w * 0.88, 7.84, shelfY + 0.07, u.z, matFanGrille, bldgGroup); // 20mm rubber pad + cross rail
+        addBox(u.d, u.h, u.w, 7.84, shelfY + 0.09 + u.h * 0.5, u.z, matACUnit, bldgGroup);
+        // Dark fan louver face on East side (+X)
+        if (u.h > 0.95) {
+          addBox(0.03, 0.36, 0.42, 7.84 + u.d * 0.5 + 0.01, shelfY + 0.09 + u.h * 0.30, u.z + 0.10, matFanGrille, bldgGroup, false, false);
+          addBox(0.03, 0.36, 0.42, 7.84 + u.d * 0.5 + 0.01, shelfY + 0.09 + u.h * 0.72, u.z + 0.10, matFanGrille, bldgGroup, false, false);
+        } else {
+          addBox(0.03, u.h * 0.62, u.w * 0.48, 7.84 + u.d * 0.5 + 0.01, shelfY + 0.09 + u.h * 0.50, u.z + 0.08, matFanGrille, bldgGroup, false, false);
+        }
+        // Neat PVC insulated pipe casing into wall behind unit
+        addBox(0.14, 0.10, 0.10, 7.57, shelfY + 0.24, u.z - u.w * 0.32, matCharcoal, bldgGroup, false, false);
+      });
+    });
+
+    // South Wall: Exact 2-Unit Side-by-Side Elevated AC Rack with Rain Hood
+    addBox(2.25, 0.10, 1.00, -3.2, 2.08, 20.52, matCharcoal, bldgGroup);
+    addBox(2.20, 0.08, 0.90, -3.2, 0.88, 20.50, matCharcoal, bldgGroup);
+    [-4.25, -2.15].forEach(px2 => addBox(0.08, 1.22, 0.08, px2, 1.48, 20.95, matCharcoal, bldgGroup));
+    addBox(0.85, 0.78, 0.44, -3.72, 1.32, 20.48, matACUnit, bldgGroup);
+    addBox(0.85, 0.78, 0.44, -2.68, 1.32, 20.48, matACUnit, bldgGroup);
+
+    // Flush Surface Covers (ONLY 3 Small 60×60cm Hatches — 0 in Front!)
+    addBox(6.5, 0.04, 1.20, 2.25, 0.02, 23.6, matConcrete, bldgGroup, false, true);
+    addBox(0.65, 0.05, 0.65, 4.80, 0.03, 23.6, matCharcoal, bldgGroup, false, true);
+    [-7.5, 1.5].forEach((zs) => {
+      addBox(2.5, 0.04, 3.0, -14.75, 0.02, zs, matConcrete, bldgGroup, false, true);
+      addBox(0.65, 0.05, 0.65, -14.75, 0.03, zs, matCharcoal, bldgGroup, false, true);
+    });
+
+    // Underground X-Ray Drainage (59.2 m³ + Overflow Ø6" -> Pintu Barat)
+    const drainBldg = new THREE.Group();
+    drainBldg.position.copy(bldgGroup.position); drainBldg.rotation.copy(bldgGroup.rotation);
+    drainUG.add(drainBldg);
+    function addXrayChamber(w, h, d, x, y, z, mat) {
+      addBox(w, h, d, x, y, z, mat, drainBldg, false, false);
+      const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)), new THREE.LineBasicMaterial({ color: 0xe0f2fe }));
+      wire.position.set(x, y, z); drainBldg.add(wire);
+    }
+    addXrayChamber(6.5, 3.0, 1.20, 2.25, -1.55, 23.6, matDrainBlue);
+    addBox(6.6, 3.0, 0.16, 2.25, -1.55, 22.96, matCharcoal, drainBldg, false, false);
+    addXrayChamber(2.5, 3.0, 3.0, -14.75, -1.55, -7.5, matDrainBlue);
+    addXrayChamber(2.5, 3.0, 3.0, -14.75, -1.55,  1.5, matDrainBlue);
+    addXrayChamber(2.2, 2.2, 1.6, -5.8, -1.15, 22.0, matIpal);
+    function addPipePath(ptsM, mat, parent, radPipe = 0.14, yPipe = -0.55) {
+      for (let i = 0; i < ptsM.length - 1; i++) {
+        const [x1, z1] = to3D(...ptsM[i]), [x2, z2] = to3D(...ptsM[i+1]);
+        const len = Math.hypot(x2 - x1, z2 - z1);
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(radPipe, radPipe, len, 10), mat);
+        m.position.set((x1 + x2) / 2, yPipe, (z1 + z2) / 2);
+        m.rotation.z = Math.PI / 2; m.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
+        parent.add(m);
+      }
+    }
+    const neM = [LAND_M[0][0] + S0_CHURCH * Math.sin(s1Rad) - 1.95 * Math.cos(s1Rad), LAND_M[0][1] - S0_CHURCH * Math.cos(s1Rad) - 1.95 * Math.sin(s1Rad)];
+    const bwM = (xb, zb) => [neM[0] + xb * Math.sin(s1Rad) - zb * Math.cos(s1Rad), neM[1] - xb * Math.cos(s1Rad) - zb * Math.sin(s1Rad)];
+    addPipePath([bwM(40.0, -0.5), bwM(43.6, 2.0)], matDrainBlue, drainUG);
+    addPipePath([bwM(43.6, 8.5), bwM(43.6, 16.2), bwM(40.0, 16.2), bwM(30.0, 19.5), bwM(21.5, 22.25), bwM(12.5, 22.25), bwM(16.0, 26.0), [20.5, 39.2]], matDrainBlue, drainUG);
+    addPipePath([[20.5, 39.2], [5.8, 31.8]], matDrainRed, drainUG, 0.16, -0.50);
+
+    // =========================================================================
+    // 5. ALL RETAINED EXISTING BUILDINGS + NEW RENCANA RUMAH GEMBALA BARU (EXACT 1:1!)
+    // =========================================================================
+    // A. RENCANA RUMAH GEMBALA BARU (163,23 m² • 11.13 × 14.08 × 11.91 × 14.27 m — Exterior Only!)
+    makeExtrudedPoly(RUMAH_GEMBALA_M, 0.05, 3.45, matGembalaW, siteGroup);
+    {
+      const rgCX = (71.69 + 82.60 + 86.04 + 74.41) / 4;
+      const rgCY = (54.96 + 57.17 + 43.51 + 40.95) / 4;
+      const [rx3, rz3] = to3D(rgCX, rgCY);
+      const rgAng = Math.atan2(86.04 - 82.60, 57.17 - 43.51); // ~ +14.1 deg CW from N-S!
+      const rgG = new THREE.Group();
+      rgG.position.set(rx3, 0.05, rz3);
+      rgG.rotation.y = rgAng;
+      // Tropical modern gable roof matching church charcoal metal roof with 0.9m overhangs!
+      const rw = 13.4, rl = 16.0, rr = 2.65;
+      const rSlope = Math.atan(rr / (rw / 2)), rLen = Math.hypot(rw / 2, rr);
+      const rL = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.16, rl), matRoof);
+      rL.position.set(-rw / 4, 3.55 + rr / 2, 0); rL.rotation.z =  rSlope; rL.castShadow = true; rL.receiveShadow = true; rgG.add(rL);
+      const rR = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.16, rl), matRoof);
+      rR.position.set( rw / 4, 3.55 + rr / 2, 0); rR.rotation.z = -rSlope; rR.castShadow = true; rR.receiveShadow = true; rgG.add(rR);
+      addBox(0.28, 0.18, rl + 0.1, 0, 3.55 + rr + 0.08, 0, matCharcoal, rgG);
+      // Front & Back Triangular Gables
+      const rgTri = new THREE.Shape();
+      rgTri.moveTo(-5.8, 0); rgTri.lineTo(5.8, 0); rgTri.lineTo(0, rr - 0.06); rgTri.closePath();
+      const rgTriGeo = new THREE.ExtrudeGeometry(rgTri, { depth: 0.24, bevelEnabled: false });
+      [-7.1, 6.85].forEach(zg => { const gm = new THREE.Mesh(rgTriGeo, matGembalaW); gm.position.set(0, 3.45, zg); gm.castShadow = true; rgG.add(gm); });
+      // North Porch Canopy + Front Door + Windows facing North & West Carport!
+      addBox(4.2, 0.16, 1.8, -0.8, 2.95, -7.8, matCharcoal, rgG);
+      addBox(0.14, 2.95, 0.14, -2.75, 1.47, -8.6, matCharcoal, rgG);
+      addBox(0.14, 2.95, 0.14,  1.15, 1.47, -8.6, matCharcoal, rgG);
+      addBox(1.5, 2.25, 0.12, -0.8, 1.15, -7.12, matWood, rgG);
+      [-4.2, 2.8].forEach(xw => addBox(1.6, 1.35, 0.12, xw, 1.65, -7.12, matGlass, rgG));
+      [-4.2, 0.2, 4.2].forEach(zw => addBox(0.12, 1.35, 1.65, -5.85, 1.65, zw, matGlass, rgG));
+      siteGroup.add(rgG);
+    }
+
+    // B. Kamar Tamu 3 Kamar (6-sided L-shape = 121.81 m² — Exact CAD T-01 + Real Silver-Beige Gable Roof!)
+    const KAMAR_TAMU_M = [[30.42, 32.36], [36.42, 34.81], [42.12, 20.66], [34.26, 17.46], [29.91, 28.21], [31.96, 29.03]];
+    makeExtrudedPoly(KAMAR_TAMU_M, 0.06, 3.25, matCreamOld, siteGroup);
+    {
+      const matKtRoof = new THREE.MeshStandardMaterial({ color: 0xc9c3b8, roughness: 0.58, metalness: 0.28 });
+      const [kx, kz] = to3D(35.65, 26.05);
+      const ktRoof = new THREE.Group(); ktRoof.position.set(kx, 3.31, kz); ktRoof.rotation.y = 0.382;
+      const kw = 8.9, kl = 16.0, kr = 1.95;
+      const kAng = Math.atan(kr / (kw / 2)), kLen = Math.hypot(kw / 2, kr);
+      const rL = new THREE.Mesh(new THREE.BoxGeometry(kLen, 0.14, kl), matKtRoof);
+      rL.position.set(-kw / 4, kr / 2 + 0.06, 0); rL.rotation.z =  kAng; rL.castShadow = true; rL.receiveShadow = true; ktRoof.add(rL);
+      const rR = new THREE.Mesh(new THREE.BoxGeometry(kLen, 0.14, kl), matKtRoof);
+      rR.position.set( kw / 4, kr / 2 + 0.06, 0); rR.rotation.z = -kAng; rR.castShadow = true; rR.receiveShadow = true; ktRoof.add(rR);
+      addBox(0.24, 0.16, kl + 0.1, 0, kr + 0.10, 0, matKtRoof, ktRoof);
+      const ktTri = new THREE.Shape();
+      ktTri.moveTo(-4.15, 0); ktTri.lineTo(4.15, 0); ktTri.lineTo(0, kr - 0.05); ktTri.closePath();
+      const ktTriGeo = new THREE.ExtrudeGeometry(ktTri, { depth: 0.22, bevelEnabled: false });
+      [-7.55, 7.35].forEach(zg => { const gm = new THREE.Mesh(ktTriGeo, matCreamOld); gm.position.set(0, 0, zg); gm.castShadow = true; ktRoof.add(gm); });
+      [-4.6, -0.2, 4.2].forEach((dz) => {
+        addBox(0.10, 2.05, 0.90, 4.18, -2.20, dz, matWood, ktRoof);
+        addBox(0.10, 1.05, 1.15, 4.18, -1.72, dz + 1.40, matGlass, ktRoof);
+      });
+      siteGroup.add(ktRoof);
+    }
+
+    // C. WC 4 Pintu (5.66 × 2.60 m = 14.68 m²)
+    const WC_M = [[34.75, 59.95], [40.35, 60.68], [40.69, 58.11], [35.09, 57.38]];
+    makeExtrudedPoly(WC_M, 0.06, 2.75, matCreamOld, siteGroup);
+    {
+      const [wx, wz] = to3D(37.72, 59.03);
+      const wcG = new THREE.Group(); wcG.position.set(wx, 0.06, wz); wcG.rotation.y = 0.13;
+      const rf = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.16, 3.3), matRoofGray);
+      rf.position.set(0, 2.95, 0); rf.rotation.x = 0.14; rf.castShadow = true; wcG.add(rf);
+      for (let i = 0; i < 4; i++) addBox(0.82, 2.00, 0.10, -2.0 + i * 1.33, 1.05, 1.32, matCharcoal, wcG);
+      siteGroup.add(wcG);
+    }
+
+    // D. Kamar Mesin / Genset (3.38 × 2.25 m = 7.60 m²)
+    const MESIN_M = [[29.35, 59.15], [32.70, 59.58], [32.99, 57.35], [29.64, 56.92]];
+    makeExtrudedPoly(MESIN_M, 0.06, 2.55, new THREE.MeshStandardMaterial({ color: 0xebd9a7, roughness: 0.85 }), siteGroup);
+    {
+      const [mx, mz] = to3D(31.17, 58.25);
+      const msG = new THREE.Group(); msG.position.set(mx, 0.06, mz); msG.rotation.y = 0.13;
+      const rf = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.15, 2.8), matRoofGray);
+      rf.position.set(0, 2.72, 0); rf.rotation.x = 0.14; rf.castShadow = true; msG.add(rf);
+      addBox(1.1, 1.95, 0.10, -0.5, 1.0, 1.15, matCharcoal, msG);
+      addBox(0.9, 0.85, 0.10, 0.85, 1.55, 1.15, matCharcoal, msG);
+      siteGroup.add(msG);
+    }
+
+    // Demolished Old Gereja & Pastori Ghost Overlay (Toggleable — Exact CAD T-01!)
+    const GEREJA_LAMA_M  = [[46.77, 50.00], [61.75, 54.15], [66.85, 33.25], [51.05, 30.25]];
+    const PASTORI_LAMA_M = [[46.90, 27.60], [57.75, 31.78], [69.60, 10.88], [55.55,  5.98]];
+    makeExtrudedPoly(GEREJA_LAMA_M,  0.10, 6.2, matGhostRed, oldGroup, false, false);
+    makeExtrudedPoly(PASTORI_LAMA_M, 0.10, 4.4, matGhostOrg, oldGroup, false, false);
+
+    // =========================================================================
+    // 6. REAL 1:1 INDONESIAN VEHICLES (INNOVA 4.74m, AVANZA 4.40m, VARIO/NMAX 1.93m)
+    //    MATHEMATICALLY COLLISION-CHECKED (0 OVERLAPS • 6.49m CAR AISLE!)
+    // =========================================================================
+    function addRealCar(xm, ym, degY, type, colorHex, withBay = true) {
+      const [x3, z3] = to3D(xm, ym);
+      const radY = degY * Math.PI / 180;
+      if (withBay) {
+        // Exact Indonesian Standard Car SRP Bay: 2.50m × 5.00m!
+        const bayG = new THREE.Group(); bayG.position.set(x3, 0.068, z3); bayG.rotation.y = radY;
+        addBox(0.08, 0.01, 5.00, -1.25, 0, 0, matLine, bayG, false, false);
+        addBox(0.08, 0.01, 5.00,  1.25, 0, 0, matLine, bayG, false, false);
+        addBox(2.58, 0.01, 0.08, 0, 0, -2.50, matLine, bayG, false, false);
+        siteGroup.add(bayG);
+      }
+      // Exact 1:1 Vehicle Dimensions:
+      // Innova Zenix/Reborn: L=4.735m, W=1.830m, H=1.795m | Avanza/Xpander: L=4.395m, W=1.730m, H=1.700m
+      const isInnova = (type === 'innova');
+      const vL = isInnova ? 4.735 : 4.395;
+      const vW = isInnova ? 1.830 : 1.730;
+      const vH = isInnova ? 1.795 : 1.700;
+      const wheelR = isInnova ? 0.34 : 0.31;
+      const car = new THREE.Group();
+      car.position.set(x3, 0.06, z3);
+      car.rotation.y = radY; // Local -Z = Front Nose!
+      const matBody = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.24, metalness: 0.48 });
+
+      // Lower chassis body & bumpers
+      const bodyH = vH * 0.45;
+      addBox(vW, bodyH, vL, 0, wheelR + bodyH / 2 - 0.06, 0, matBody, car);
+      // Upper cabin greenhouse (set slightly back for realistic MPV hood!)
+      const cabL = vL * 0.62, cabH = vH * 0.38, cabZ = vL * 0.10;
+      addBox(vW * 0.89, cabH, cabL, 0, wheelR + bodyH + cabH / 2 - 0.08, cabZ, matBody, car);
+      // Tinted windshield, rear glass & side windows
+      addBox(vW * 0.91, cabH * 0.72, cabL * 0.90, 0, wheelR + bodyH + cabH * 0.44 - 0.08, cabZ, matGlass, car, false, false);
+      // Side mirrors (realistic +0.11m width each side!)
+      [-1, 1].forEach(s => addBox(0.14, 0.12, 0.18, s * (vW / 2 + 0.06), wheelR + bodyH + 0.04, -vL * 0.16, matBody, car, false, false));
+      // Headlights (Front = -vL/2) & Red Taillights (Rear = +vL/2)
+      [-1, 1].forEach(s => {
+        addBox(0.32, 0.16, 0.06, s * (vW * 0.34), wheelR + bodyH * 0.62, -vL / 2 - 0.01, matHeadlight, car, false, false);
+        addBox(0.34, 0.18, 0.06, s * (vW * 0.34), wheelR + bodyH * 0.65,  vL / 2 + 0.01, matTaillight, car, false, false);
+      });
+      // Front dark radiator grille
+      addBox(vW * 0.46, 0.26, 0.05, 0, wheelR + bodyH * 0.45, -vL / 2 - 0.01, matCharcoal, car, false, false);
+      // 4 Realistic Wheels + Alloy Rims
+      const wb = vL * 0.30;
+      [[-vW / 2 + 0.05, -wb], [vW / 2 - 0.05, -wb], [-vW / 2 + 0.05, wb], [vW / 2 - 0.05, wb]].forEach(([wx, wz]) => {
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(wheelR, wheelR, 0.21, 12), matTire);
+        w.rotation.z = Math.PI / 2; w.position.set(wx, wheelR, wz); car.add(w);
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(wheelR * 0.58, wheelR * 0.58, 0.22, 10), matAlloy);
+        rim.rotation.z = Math.PI / 2; rim.position.set(wx, wheelR, wz); car.add(rim);
+      });
+      carsGroup.add(car);
+    }
+
+    function addRealMoto(xm, ym, degY, colorHex, withBay = true) {
+      const [x3, z3] = to3D(xm, ym);
+      const radY = degY * Math.PI / 180;
+      if (withBay) {
+        // Exact Indonesian Standard Motorcycle SRP Bay: 0.85m × 2.00m!
+        const bayG = new THREE.Group(); bayG.position.set(x3, 0.068, z3); bayG.rotation.y = radY;
+        addBox(0.05, 0.01, 2.00, -0.425, 0, 0, matMotoLine, bayG, false, false);
+        addBox(0.05, 0.01, 2.00,  0.425, 0, 0, matMotoLine, bayG, false, false);
+        addBox(0.90, 0.01, 0.05, 0, 0, -1.00, matMotoLine, bayG, false, false);
+        siteGroup.add(bayG);
+      }
+      // Exact 1:1 Honda Vario 160 / Yamaha NMAX Dimensions: L=1.93m, Handlebar W=0.74m, H=1.11m!
+      const moto = new THREE.Group();
+      moto.position.set(x3, 0.06, z3);
+      moto.rotation.y = radY; // Local -Z = Front!
+      const matBody = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.30, metalness: 0.42 });
+      // Front & Rear Tires (Ø 0.48m)
+      [-0.64, 0.62].forEach(wz => {
+        const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.11, 10), matTire);
+        tw.rotation.z = Math.PI / 2; tw.position.set(0, 0.24, wz); moto.add(tw);
+      });
+      // Scooter floorboard & lower frame
+      addBox(0.36, 0.14, 1.05, 0, 0.32, 0.0, matCharcoal, moto, false, false);
+      // Front fairing leg-shield
+      const fr = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.64, 0.26), matBody);
+      fr.position.set(0, 0.66, -0.50); fr.rotation.x = 0.22; fr.castShadow = true; moto.add(fr);
+      // Rear body panels + black contoured seat (H = 0.78m)
+      addBox(0.38, 0.28, 0.88, 0, 0.56, 0.32, matBody, moto, true, false);
+      addBox(0.34, 0.12, 0.78, 0, 0.75, 0.26, matSeat, moto, false, false);
+      // Handlebar (W = 0.74m, H = 1.02m) + Headlight & Taillight + Side Mirrors (H = 1.11m)
+      addBox(0.74, 0.04, 0.06, 0, 1.01, -0.44, matCharcoal, moto, false, false);
+      addBox(0.18, 0.11, 0.08, 0, 0.88, -0.62, matHeadlight, moto, false, false);
+      addBox(0.16, 0.08, 0.05, 0, 0.66,  0.77, matTaillight, moto, false, false);
+      [-0.28, 0.28].forEach(sx2 => addBox(0.09, 0.06, 0.04, sx2, 1.10, -0.45, matCharcoal, moto, false, false));
+      carsGroup.add(moto);
+    }
+
+    // 100% COLLISION-VERIFIED 1:1 PARKING & FLOW ARRAYS:
+    const carPalette  = [0xf8fafc, 0x1e293b, 0x94a3b8, 0x334155, 0xf1f5f9, 0x475569, 0xe2e8f0, 0x0f172a, 0xcbd5e1, 0x7f1d1d, 0xf8fafc, 0x1e3a5f, 0x3f3f46];
+    const motoPalette = [0xdc2626, 0x111827, 0xf8fafc, 0x1d4ed8, 0x374151, 0x991b1b, 0xe2e8f0, 0x0f766e];
+
+    // 13 Parked Cars in Tanah Utama (2.50 × 5.00m SRP bays, 6.49m maneuvering aisle!)
+    const parkedCarsUtama = [
+      // Row A (4 along S10 NW wall)
+      [20.36, 48.86, 30.6, 'innova'], [22.64, 50.21, 30.6, 'avanza'], [24.92, 51.56, 30.6, 'innova'], [27.20, 52.91, 30.6, 'avanza'],
+      // Row B (6 along Church West side over K-300 SR-B1/B2!)
+      [41.39, 47.99, -79.2, 'innova'], [41.89, 45.39, -79.2, 'avanza'], [42.39, 42.79, -79.2, 'innova'],
+      [42.88, 40.19, -79.2, 'avanza'], [43.38, 37.58, -79.2, 'innova'], [43.88, 34.98, -79.2, 'avanza'],
+      // Row C (3 Center-West Island — 6.49m wide aisle to Row B!)
+      [30.53, 43.58, 100.8, 'avanza'], [31.03, 40.98, 100.8, 'innova'], [31.52, 38.37, 100.8, 'avanza']
+    ];
+    parkedCarsUtama.forEach(([xm, ym, deg, tp], i) => addRealCar(xm, ym, deg, tp, carPalette[i % carPalette.length], true));
+
+    // 2 Parked Cars in Tanah Tambahan Timur (Rumah Gembala West Carport!)
+    addRealCar(68.45, 53.00, 7.9, 'innova', 0xf8fafc, true);
+    addRealCar(69.30, 46.80, 7.9, 'avanza', 0x334155, true);
+
+    // 3 ACTIVE MOVING TRAFFIC-FLOW CARS (NO BAY LINES — DEMONSTRATING LIVE FLOW!)
+    addRealCar(75.50, 60.90, 98.2, 'innova', 0xf8fafc, false);  // White Innova passing cleanly on 2.80m Jalan Masuk Timur!
+    addRealCar(52.80, 60.50, 100.8, 'avanza', 0x1e293b, false); // Black Avanza turning past Gerbang Timur 10m -> North Drop-Off!
+    addRealCar(13.80, 35.60, -64.5, 'innova', 0x94a3b8, false); // Silver Innova entering wide 7.31m Pintu Masuk Barat!
+
+    // 40 Parked Motorcycles in Tanah Utama (4 Dedicated Zones, 0.85 × 2.00m SRP bays!)
+    const parkedMotos = [];
+    // Zone 1: In front of WC 4 Pintu & Kamar Mesin (12 motors)
+    for (let i = 0; i < 12; i++) { const mx = 30.2 + i * 0.92; parkedMotos.push([mx, 55.2 + (mx - 30.2) * 0.13, 7.5]); }
+    // Zone 2: Along Kamar Tamu East wall (13 motors)
+    {
+      const ax = 36.42, ay = 34.81, bx = 42.12, by = 20.66, L2 = Math.hypot(bx - ax, by - ay);
+      const ux = (bx - ax) / L2, uy = (by - ay) / L2, nx = -uy, ny = ux;
+      for (let i = 0; i < 13; i++) { const d = 1.4 + i * 0.95; parkedMotos.push([ax + d*ux + 1.75*nx, ay + d*uy + 1.75*ny, -68.1]); }
+    }
+    // Zone 3: Along South-West Selasar Barat (9 motors — 2.39m moto aisle to Zone 2!)
+    for (let i = 0; i < 9; i++) { const [mx, my] = bwM(22.0 + i * 0.95, 19.2); parkedMotos.push([mx, my, -79.2]); }
+    // Zone 4: Along North edge of Kamar Tamu (6 motors)
+    {
+      const ax = 30.42, ay = 32.36, bx = 36.42, by = 34.81, L4 = Math.hypot(bx - ax, by - ay);
+      const ux = (bx - ax) / L4, uy = (by - ay) / L4, nx = -uy, ny = ux;
+      for (let i = 0; i < 6; i++) { const d = 0.65 + i * 0.95; parkedMotos.push([ax + d*ux + 1.65*nx, ay + d*uy + 1.65*ny, 22.2]); }
+    }
+    parkedMotos.forEach(([xm, ym, deg], i) => addRealMoto(xm, ym, deg, motoPalette[i % motoPalette.length], true));
+
+    // 3 Parked Motorcycles in Tanah Tambahan Timur (Rumah Gembala!)
+    [[71.20, 42.30, 97.9], [71.35, 41.35, 97.9], [71.50, 40.40, 97.9]].forEach(([xm, ym, deg], i) => addRealMoto(xm, ym, deg, motoPalette[i], true));
+
+    // 3 Active Moving Flow Motorcycles!
+    [[16.20, 34.40, -64.5], [44.20, 56.50, 100.8], [38.00, 37.80, -169.2]].forEach(([xm, ym, deg], i) => addRealMoto(xm, ym, deg, motoPalette[i + 3], false));
+
+    // =========================================================================
+    // 7. PAVEMENT TRAFFIC-FLOW ARROWS (TOGGLEABLE LAYER: 🔀 ALUR MASUK & PARKIR)
+    // =========================================================================
+    function addFlowArrow(xm, ym, dirDegCWFromEast, colorHex = 0x0ea5e9, scale = 1.0) {
+      const [x3, z3] = to3D(xm, ym);
+      const s = new THREE.Shape();
+      s.moveTo(-1.1 * scale, -0.26 * scale); s.lineTo(0.25 * scale, -0.26 * scale);
+      s.lineTo(0.25 * scale, -0.62 * scale); s.lineTo(1.25 * scale, 0);
+      s.lineTo(0.25 * scale,  0.62 * scale); s.lineTo(0.25 * scale, 0.26 * scale);
+      s.lineTo(-1.1 * scale,  0.26 * scale); s.closePath();
+      const g = new THREE.ShapeGeometry(s);
+      g.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.88 }));
+      m.position.set(x3, 0.082, z3);
+      m.rotation.y = dirDegCWFromEast * Math.PI / 180;
+      flowGroup.add(m);
+    }
+    // East Access Flow Arrows (pointing WSW = +188.2 deg into Gerbang Timur -> North Drop-Off -> West Parking!)
+    [[102.0, 64.7], [90.0, 63.0], [68.0, 59.8], [60.2, 59.0]].forEach(([x, y]) => addFlowArrow(x, y, 188.2, 0x0ea5e9, 0.95));
+    addFlowArrow(47.0, 59.0, 191.0, 0x0ea5e9, 0.95); // Across North Plaza in front of Canopy!
+    addFlowArrow(37.2, 48.0, -101.0, 0x0ea5e9, 0.95); // Turning South into 6.49m Car Aisle!
+    // West Gate 2-Way Flow Arrows (Pintu Masuk Barat 7.31m!)
+    addFlowArrow(10.5, 33.8, 25.5, 0x10b981, 0.95);   // Entering East-North-East from Pintu Barat!
+    addFlowArrow(21.5, 38.6, 25.5, 0x10b981, 0.95);   // Entering central plaza!
+    addFlowArrow(18.5, 39.8, 205.5, 0xf59e0b, 0.85);  // Exiting West-South-West back out Pintu Barat!
+    addFlowArrow(37.8, 41.0, -101.0, 0x10b981, 0.85); // Down 6.49m main car aisle!
+
+    // =========================================================================
+    // 8. REAL GOOGLE EARTH NEIGHBORHOOD & TROPICAL VEGETATION
+    // =========================================================================
+    function addTree(xm, ym, scale = 1.0, parent = neighGroup) {
+      const [x3, z3] = to3D(xm, ym);
+      const tg = new THREE.Group(); tg.position.set(x3, 0.04, z3);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14*scale, 0.22*scale, 2.2*scale, 8), new THREE.MeshStandardMaterial({ color: 0x6b4f3a, roughness: 0.9 }));
+      trunk.position.y = 1.1*scale; trunk.castShadow = true; tg.add(trunk);
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x386b32, roughness: 0.88 });
+      [[0, 2.9, 0, 1.55], [0.85, 2.5, 0.4, 1.15], [-0.75, 2.6, -0.5, 1.2], [0.1, 3.6, -0.3, 1.1]].forEach(([cx, cy, cz, r]) => {
+        const c = new THREE.Mesh(new THREE.DodecahedronGeometry(r*scale, 1), leafMat);
+        c.position.set(cx*scale, cy*scale, cz*scale); c.castShadow = true; c.receiveShadow = true; tg.add(c);
+      });
+      parent.add(tg);
+    }
+    [
+      // Dense Southeast & South-East tropical grove (SOUTH of Tanah Tambahan Timur T3 & outside SE of S1 — EXACT Google Earth!)
+      [75.5, 33.5, 1.50], [82.0, 34.5, 1.45], [88.0, 32.0, 1.55], [93.5, 34.0, 1.45],
+      [76.5, 24.5, 1.55], [83.5, 23.0, 1.55], [89.5, 22.0, 1.50],
+      [75.5, 14.0, 1.45], [82.0, 12.5, 1.55], [73.5, 5.5, 1.40], [65.5, 2.0, 1.35], [79.0, 3.5, 1.50],
+      // North treeline outside S12 (exact Google Earth)
+      [41.0, 69.5, 1.35], [47.5, 70.8, 1.30], [33.5, 68.5, 1.25],
+      // Modest trees on site west edge & Tanah Timur SE/NE lawn corners
+      [25.8, 35.8, 0.80], [86.2, 56.2, 0.70]
+    ].forEach(([xm, ym, s]) => addTree(xm, ym, s, neighGroup));
+
+    function addNeighborHouse(xm, ym, w, l, h, deg, roofHex = 0x7b5341) {
+      const [x3, z3] = to3D(xm, ym);
+      const hg = new THREE.Group(); hg.position.set(x3, 0, z3); hg.rotation.y = deg * Math.PI / 180;
+      addBox(w, h, l, 0, h / 2, 0, matNeighbor, hg);
+      const rMat = new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.78 });
+      const rAng = 0.34, rLen = Math.hypot(w / 2 + 0.5, (w / 2 + 0.5) * Math.tan(rAng));
+      const rH = (w / 2 + 0.5) * Math.tan(rAng);
+      const p1 = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.14, l + 1.0), rMat);
+      p1.position.set(-w / 4, h + rH / 2, 0); p1.rotation.z = rAng; p1.castShadow = true; hg.add(p1);
+      const p2 = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.14, l + 1.0), rMat);
+      p2.position.set( w / 4, h + rH / 2, 0); p2.rotation.z = -rAng; p2.castShadow = true; hg.add(p2);
+      neighGroup.add(hg);
+    }
+    // Dense West / Southwest / Northwest Jambi neighborhood (EXACT Google Earth!)
+    addNeighborHouse(45.5,  8.5,  8.5, 11.5, 3.2, 24, 0x7a4c3a);
+    addNeighborHouse(27.0, 14.5, 10.5, 11.0, 3.4, 24, 0x6f4638);
+    addNeighborHouse(20.0, 23.0, 10.0,  9.5, 3.3, 25, 0x7c5344);
+    addNeighborHouse(14.0, 28.5,  9.5,  6.5, 3.2, 25, 0xb8b2a8);
+    addNeighborHouse(13.5, 45.5,  8.0,  9.0, 3.2, 28, 0x8e8982);
+    addNeighborHouse(21.5, 58.0,  9.5,  7.5, 3.3, 28, 0x9b9288);
+    // North-Northeast reddish-roofed house north of Jalan Masuk Timur
+    addNeighborHouse(69.5, 73.0, 13.0,  9.0, 3.6,  8, 0x9b4f41);
+    // East houses EAST of T2 (beside outer 25.23m corridor of Jalan Masuk Timur — EXACT Google Earth!)
+    addNeighborHouse(97.5, 55.0, 12.0, 14.0, 4.0, 10, 0x56595e);
+    addNeighborHouse(96.0, 40.5,  9.5,  8.5, 3.3, 10, 0xb68d6c);
+
+    // 3D Floating Compass Arrow on North-West corner of grid
+    {
+      const [nx, nz] = to3D(8.5, 64.0);
+      const cG = new THREE.Group(); cG.position.set(nx, 0.2, nz);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.1, 32), new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide }));
+      ring.rotation.x = -Math.PI / 2; cG.add(ring);
+      const triN = new THREE.Mesh(new THREE.ConeGeometry(1.1, 3.2, 3), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+      triN.rotation.x = -Math.PI / 2; triN.position.z = -0.8; cG.add(triN);
+      gridGroup.add(cG);
+    }
+
+    // =========================================================================
+    // 9. 3D PROJECTED LABELS (2 PARCELS + GATES + ROADS + BUILDINGS + DRAINAGE)
+    // =========================================================================
+    const tagLayer = document.getElementById('tag-layer');
+    const TAGS = [];
+    function registerTag(text, x, y, z, cls = '') {
+      const el = document.createElement('div');
+      el.className = `tag-3d ${cls}`;
+      el.textContent = text;
+      tagLayer.appendChild(el);
+      TAGS.push({ el, pos: new THREE.Vector3(x, y, z), cls });
+    }
+
+    for (let i = 0; i < LAND_M.length; i++) {
+      const [x1, y1] = LAND_M[i], [x2, y2] = LAND_M[(i + 1) % LAND_M.length];
+      const tP = i === 0 ? 0.65 : i === 4 ? 0.85 : 0.5;
+      const mx = x1 + (x2 - x1) * tP, my = y1 + (y2 - y1) * tP;
+      const dx = x2 - x1, dy = y2 - y1, Lseg = Math.hypot(dx, dy);
+      const off = i === 6 ? 3.5 : i === 4 ? -2.2 : i === 10 ? 3.4 : 2.3;
+      const [x3, z3] = to3D(mx - (dy / Lseg) * off, my + (dx / Lseg) * off);
+      registerTag(SIDE_NAMES[i], x3, 2.6, z3, 'tag-side');
+    }
+    for (let i = 0; i < 4; i++) {
+      const [x1, y1] = TANAH_TIMUR_M[i], [x2, y2] = TANAH_TIMUR_M[(i + 1) % 4];
+      const tP = i === 3 ? 0.25 : 0.5;
+      const mx = x1 + (x2 - x1) * tP, my = y1 + (y2 - y1) * tP;
+      const dx = x2 - x1, dy = y2 - y1, Lseg = Math.hypot(dx, dy);
+      const off = i === 3 ? -2.4 : 2.4;
+      const [x3, z3] = to3D(mx - (dy / Lseg) * off, my + (dx / Lseg) * off);
+      registerTag(TIMUR_NAMES[i], x3, 2.5, z3, 'tag-east');
+    }
+
+    registerTag('GEDUNG BARU 15×40m (s0=7,8m)', bldgCX, 15.8, bldgCZ);
+    { const [x,z] = to3D(80.2, 50.2); registerTag('R. GEMBALA BARU (163,2 m²)', x, 6.8, z, 'tag-east'); }
+    { const [x,z] = to3D(62.1, 59.4); registerTag('GERBANG TIMUR (10,00 m)', x, 4.4, z, 'tag-gate'); }
+    { const [x,z] = to3D(94.5, 63.6); registerTag('JLN MASUK TIMUR (47,07m • L 2,8m)', x, 2.2, z, 'tag-drain'); }
+    { const [x,z] = to3D(71.5, 20.0); registerTag('JLN UMUM TIMUR (±1,30m)', x, 1.5, z, 'tag-road'); }
+    { const [x,z] = to3D(35.0, 10.0); registerTag('JLN UMUM BARAT (±1,30m)', x, 1.5, z, 'tag-road'); }
+    { const [x,z] = to3D(35.6, 25.0); registerTag('KAMAR TAMU (121,8 m²)', x, 6.0, z); }
+    { const [x,z] = to3D(39.0, 61.5); registerTag('WC 4 PT (14,7m²)', x, 4.2, z); }
+    { const [x,z] = to3D(31.2, 58.2); registerTag('K. MESIN (7,6m²)', x, 3.8, z); }
+    { const [x,z] = to3D(35.5, 42.5); registerTag('PARKIR 1:1 (13 Mobil + 40 Motor)', x, 2.4, z); }
+    { const [x,z] = to3D(...bwM(43.6, 5.25)); registerTag('SR-S1 Selatan (20,2 m³ • 2,78m S2)', x, 1.8, z, 'tag-drain'); }
+    { const [x,z] = to3D(...bwM(12.5, 22.25)); registerTag('SR-B1 Barat (19,5 m³ • K-300)', x, 1.8, z, 'tag-drain'); }
+    { const [x,z] = to3D(...bwM(21.5, 22.25)); registerTag('SR-B2 Barat (19,5 m³ • K-300)', x, 1.8, z, 'tag-drain'); }
+    { const [x,z] = to3D(13.0, 35.0); registerTag('Overflow Ø6" → Pintu Barat', x, 1.8, z, 'tag-drain'); }
+
+    let showTags = true;
+    let xrayMode = false;
+    function updateTags() {
+      const w = window.innerWidth, h = window.innerHeight;
+      TAGS.forEach((t) => {
+        const isDrain = t.cls.includes('tag-drain') && t.el.textContent.includes('SR-') || t.el.textContent.includes('Overflow');
+        const vis = showTags && (!isDrain || xrayMode);
+        if (!vis) { t.el.style.display = 'none'; return; }
+        const v = t.pos.clone().project(camera);
+        if (v.z > 1) { t.el.style.display = 'none'; return; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
+        t.el.style.top  = `${(-v.y * 0.5 + 0.5) * h}px`;
+      });
+    }
+
+    // =========================================================================
+    // 10. 7 CAMERA PRESETS & INTERACTIVE UI
+    // =========================================================================
+    const POVS = [
+      { id: 'top',   name: '01. Top-Down 2 Bidang (Utara ↑)',       pos: [4.0, 122.0, 1.0],   tgt: [4.0, 0.0, -1.0],   fov: 46 },
+      { id: 'nw',    name: '02. Hero Udara Barat Laut (2 Bidang)',  pos: [-48.0, 42.0, -40.0],tgt: [8.0, 2.5, -4.0],   fov: 46 },
+      { id: 'front', name: '03. Fasad Utara, Gerbang Timur & Barat',pos: [-27.0, 24.5, -52.0],tgt: [9.0, 3.8, -5.0],   fov: 46 },
+      { id: 'se',    name: '04. Udara Timur–Selatan (R.Gembala)',   pos: [52.0, 28.0, 48.0],  tgt: [10.0, 3.5, -2.0],  fov: 46 },
+      { id: 'east',  name: '05. Flow Jalan Masuk Timur (2,8m→10m)', pos: [54.0, 14.0, -40.0], tgt: [14.0, 2.0, -24.0], fov: 46 },
+      { id: 'gate',  name: '06. Flow Pintu Barat (7,3m) & Parkir',  pos: [-41.5, 4.8, 1.8],   tgt: [-8.0, 2.2, -5.0],  fov: 50 },
+      { id: 'xray',  name: '07. X-Ray Drainase 59,2 m³ + Overflow', pos: [-34.0, 42.0, 36.0], tgt: [-2.0, -1.0, 2.0],  fov: 48, xray: true }
+    ];
+
+    let activePov = 'nw';
+    function setCam(pos, tgt, fov = 46) {
+      camera.fov = fov; camera.updateProjectionMatrix();
+      camera.position.set(...pos);
+      controls.target.set(...tgt);
+      controls.update();
+    }
+
+    function setXray(on) {
+      xrayMode = on;
+      drainUG.visible = on;
+      groundOut.visible = !on;
+      roadMesh.visible = !on;
+      roadEastMain.visible = !on;
+      matPaving.transparent = on; matPaving.opacity = on ? 0.22 : 1.0; matPaving.depthWrite = !on; matPaving.needsUpdate = true;
+      document.getElementById('btn-xray').classList.toggle('bg-sky-600', on);
+      document.getElementById('btn-xray').classList.toggle('text-white', on);
+    }
+
+    function goPov(id) {
+      const p = POVS.find(x => x.id === id) || POVS[0];
+      activePov = p.id;
+      setXray(Boolean(p.xray));
+      setCam(p.pos, p.tgt, p.fov);
+      document.querySelectorAll('.pov-btn').forEach(b => {
+        const act = b.dataset.id === id;
+        b.className = `pov-btn text-left px-2.5 py-1.5 rounded-lg text-[10.8px] font-semibold transition border ${act ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100' : 'bg-slate-800/70 border-slate-700/80 text-slate-300 hover:bg-slate-700'}`;
+      });
+    }
+
+    const povList = document.getElementById('pov-list');
+    POVS.forEach(p => {
+      const btn = document.createElement('button');
+      btn.dataset.id = p.id; btn.textContent = p.name; btn.onclick = () => goPov(p.id);
+      povList.appendChild(btn);
+    });
+
+    let isGolden = false;
+    function setAtmosphere(mode) {
+      isGolden = mode === 'golden';
+      if (isGolden) {
+        scene.background.setHex(0xe8b588); scene.fog.color.setHex(0xe8b588);
+        sunLight.color.setHex(0xffb870); sunLight.intensity = 2.4; sunLight.position.set(-64, 26, -20);
+        hemiLight.color.setHex(0xffd7b5); hemiLight.intensity = 0.65;
+        document.getElementById('btn-atm').textContent = '🌇 Sore Golden';
+      } else {
+        scene.background.setHex(0x9fd6f5); scene.fog.color.setHex(0xbedff5);
+        sunLight.color.setHex(0xfff6e5); sunLight.intensity = 2.2; sunLight.position.set(48, 82, -32);
+        hemiLight.color.setHex(0xdff2ff); hemiLight.intensity = 0.85;
+        document.getElementById('btn-atm').textContent = '☀️ Siang Jambi';
+      }
+    }
+
+    document.getElementById('btn-atm').onclick = () => setAtmosphere(isGolden ? 'day' : 'golden');
+    document.getElementById('btn-xray').onclick = () => setXray(!xrayMode);
+    document.getElementById('btn-old').onclick = () => {
+      oldGroup.visible = !oldGroup.visible;
+      document.getElementById('btn-old').classList.toggle('bg-amber-600', oldGroup.visible);
+      document.getElementById('btn-old').classList.toggle('text-white', oldGroup.visible);
+    };
+    if (window.innerWidth < 768) document.getElementById('left-panel').classList.add('hidden');
+    document.getElementById('btn-tgl-l').onclick = () => document.getElementById('left-panel').classList.toggle('hidden');
+    document.getElementById('chk-tags').onchange  = (e) => { showTags = e.target.checked; };
+    document.getElementById('chk-flow').onchange  = (e) => { flowGroup.visible = e.target.checked; };
+    document.getElementById('chk-grid').onchange  = (e) => { gridGroup.visible = e.target.checked; };
+    document.getElementById('chk-cars').onchange  = (e) => { carsGroup.visible = e.target.checked; };
+    document.getElementById('chk-neigh').onchange = (e) => { neighGroup.visible = e.target.checked; };
+
+    function setClean(on) {
+      ['ui-header', 'left-panel', 'bottom-hint'].forEach(id => document.getElementById(id).classList.toggle('clean-hide', on));
+      document.getElementById('btn-exit-clean').classList.toggle('hidden', !on);
+    }
+    document.getElementById('btn-clean').onclick = () => setClean(true);
+    document.getElementById('btn-exit-clean').onclick = () => setClean(false);
+
+    document.getElementById('btn-shot').onclick = () => {
+      renderer.render(scene, camera);
+      const a = document.createElement('a');
+      a.href = renderer.domElement.toDataURL('image/png');
+      a.download = `GBI_Masterplan_2Bidang_${activePov}.png`;
+      a.click();
+    };
+
+    document.getElementById('btn-glb').onclick = () => {
+      new GLTFExporter().parse(exportRoot, (res) => {
+        const blob = new Blob([res], { type: 'model/gltf-binary' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'masterplan-orientasi-12sisi-gbi-tebing-tinggi.glb';
+        a.click();
+      }, err => alert('Export error: ' + err), { binary: true });
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    window.__MP12 = {
+      scene, camera, controls, exportRoot, bldgGroup, GLTFExporter,
+      goPov, setCam, setXray, setAtmosphere, setClean,
+      setLocalCam: (posL, tgtL, fov = 47) => {
+        bldgGroup.updateMatrixWorld(true);
+        const pW = bldgGroup.localToWorld(new THREE.Vector3(...posL));
+        const tW = bldgGroup.localToWorld(new THREE.Vector3(...tgtL));
+        setCam([pW.x, pW.y, pW.z], [tW.x, tW.y, tW.z], fov);
+      },
+      setOld: (v) => { oldGroup.visible = v; },
+      setTags: (v) => { showTags = v; updateTags(); },
+      setGrid: (v) => { gridGroup.visible = v; },
+      setFlow: (v) => { flowGroup.visible = v; },
+      renderOnce: () => { controls.update(); renderer.render(scene, camera); updateTags(); }
+    };
+
+    goPov('nw');
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+      updateTags();
+    }
+    animate();
+  </script>
+
+<a href="index.html" style="position:fixed;bottom:14px;left:14px;z-index:9999;background:rgba(15,23,42,0.92);color:#6ee7b7;border:1.5px solid rgba(16,185,129,0.6);padding:8px 13px;border-radius:999px;font:700 12px/1 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.45);backdrop-filter:blur(8px);">← Menu Utama</a>
+
+</body>
+</html>

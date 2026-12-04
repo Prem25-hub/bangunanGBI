@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentasi Panitia 24 POV — GBI Tebing Tinggi Jambi (15×40 m)</title>
+  <style>
+    :root { --bg:#090d16; --panel:#111827; --card:#1e293b; --accent:#10b981; --accent2:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; background:rgba(17,24,39,.95); border-bottom:1px solid #1f2937; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .badge { background:var(--accent); color:#052e16; font-weight:800; font-size:11px; padding:3px 9px; border-radius:999px; letter-spacing:.03em; }
+    h1 { font-size:15px; font-weight:800; letter-spacing:-.01em; }
+    .sub { font-size:11px; color:var(--muted); }
+    .chapters { display:flex; gap:6px; flex-wrap:wrap; }
+    .ch-btn { background:#1e293b; color:#cbd5e1; border:1px solid #334155; padding:5px 10px; border-radius:8px; font-size:11px; font-weight:600; cursor:pointer; transition:.15s; }
+    .ch-btn:hover { background:#334155; color:#fff; }
+    .ch-btn.active { background:rgba(16,185,129,.2); border-color:var(--accent); color:#a7f3d0; }
+    .ctrls { display:flex; align-items:center; gap:8px; }
+    .btn { background:#1e293b; color:#f8fafc; border:1px solid #334155; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; }
+    .btn:hover { background:#334155; }
+    .btn-primary { background:var(--accent); color:#052e16; border-color:var(--accent); }
+    .btn-primary:hover { background:#34d399; }
+    main { flex:1; display:grid; grid-template-columns:1fr 340px; min-height:0; }
+    .stage { position:relative; display:flex; align-items:center; justify-content:center; background:#030712; padding:14px; overflow:hidden; }
+    .stage img { max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; box-shadow:0 20px 55px rgba(0,0,0,.65); }
+    .nav-arrow { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:999px; background:rgba(15,23,42,.75); color:#fff; border:1px solid rgba(255,255,255,.18); font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:.15s; }
+    .nav-arrow:hover { background:var(--accent); color:#052e16; }
+    .nav-prev { left:16px; }
+    .nav-next { right:16px; }
+    .counter { position:absolute; top:16px; left:18px; background:rgba(9,13,22,.82); border:1px solid rgba(255,255,255,.15); padding:5px 11px; border-radius:999px; font-size:12px; font-weight:700; color:#e2e8f0; }
+    aside { background:var(--panel); border-left:1px solid #1f2937; padding:18px; display:flex; flex-direction:column; gap:14px; overflow-y:auto; }
+    .ch-pill { display:inline-block; align-self:flex-start; background:rgba(56,189,248,.16); color:#7dd3fc; border:1px solid rgba(56,189,248,.35); font-size:11px; font-weight:700; padding:3px 9px; border-radius:6px; }
+    .slide-title { font-size:18px; font-weight:800; line-height:1.3; }
+    .slide-desc { font-size:13px; color:#cbd5e1; line-height:1.6; }
+    .specs { background:var(--card); border:1px solid #334155; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .specs h3 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+    .specs ul { padding-left:16px; display:flex; flex-direction:column; gap:5px; font-size:12px; color:#e2e8f0; line-height:1.45; }
+    .hint { margin-top:auto; font-size:11px; color:var(--muted); border-top:1px solid #1f2937; padding-top:10px; }
+    footer { background:#0b1120; border-top:1px solid #1f2937; padding:8px 14px; display:flex; gap:8px; overflow-x:auto; align-items:center; }
+    .thumb { flex:0 0 auto; width:92px; cursor:pointer; border-radius:6px; overflow:hidden; border:2px solid transparent; opacity:.62; transition:.15s; position:relative; }
+    .thumb:hover { opacity:.9; }
+    .thumb.active { border-color:var(--accent); opacity:1; }
+    .thumb img { width:100%; height:52px; object-fit:cover; display:block; }
+    .thumb span { position:absolute; bottom:2px; left:3px; background:rgba(0,0,0,.78); color:#fff; font-size:9px; font-weight:800; padding:1px 4px; border-radius:3px; }
+    body.present main { grid-template-columns:1fr; }
+    body.present aside, body.present footer { display:none; }
+    @media (max-width: 960px) { main { grid-template-columns:1fr; grid-template-rows:1fr 220px; } aside { border-left:none; border-top:1px solid #1f2937; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">24 POV FINAL</span>
+      <div>
+        <h1>GBI Tebing Tinggi Jambi — Presentasi Panitia Pembangunan</h1>
+        <div class="sub">Gedung 15 × 40 m Semi-2 Lantai (Rev 18.5) • 470/537/636 Kursi • 24 AC (75 PK) • Drainase 59,2 m³</div>
+      </div>
+    </div>
+    <div class="chapters" id="chapters"></div>
+    <div class="ctrls">
+      <button class="btn" id="btn-info">Info Panel (I)</button>
+      <button class="btn btn-primary" id="btn-fs">Proyektor (F)</button>
+    </div>
+  </header>
+  <main>
+    <div class="stage">
+      <div class="counter" id="counter">POV 01 / 24</div>
+      <button class="nav-arrow nav-prev" id="prev" title="Sebelumnya (←)">‹</button>
+      <img id="slide-img" src="" alt="Slide GBI Tebing Tinggi" />
+      <button class="nav-arrow nav-next" id="next" title="Berikutnya (→)">›</button>
+    </div>
+    <aside>
+      <span class="ch-pill" id="slide-ch"></span>
+      <h2 class="slide-title" id="slide-title"></h2>
+      <p class="slide-desc" id="slide-desc"></p>
+      <div class="specs">
+        <h3>Poin Teknis Untuk Panitia</h3>
+        <ul id="slide-bullets"></ul>
+      </div>
+      <div class="hint">Navigasi: <b>← / →</b> pindah slide • <b>F</b> mode proyektor layar penuh • <b>I</b> sembunyi/tampil panel teks • 100% offline.</div>
+    </aside>
+  </main>
+  <footer id="thumbs"></footer>
+
+  <script>
+    const SLIDES = [
+      { ch:'1. Eksterior & Sirkulasi', file:'01_eksterior_utara_barat.jpg', title:'Eksterior Utara & Sisi Barat (V7 Fokus Gedung)', desc:'Tampak depan Utara & sisi Barat gedung utama 15 × 40 m dengan arsitektur modern tropis yang bersih, megah, dan ramah lansia.', bullets:['Atap pelana 25° overstek lebar (1,50 m) + talang kotak tersembunyi','Tepat 8 bentang kolom baja H-Beam & 10 kisi kayu jati','Halaman depan Utara 100% bersih (0 sumur resapan!) + Ram 1:12','MDP luar Barat Laut, Selasar 37,6 m, 2 jendela Mezzanine & 12 AC Barat'] },
+      { ch:'1. Eksterior & Sirkulasi', file:'02_eksterior_timur_selatan.jpg', title:'Eksterior Timur & Belakang Selatan + AC Timur ↑+2,60 m', desc:'Tampak sisi Timur & belakang Selatan yang 100% konsisten dengan POV 01, menampilkan solusi AC Timur Rev 18.5 & drainase ultra-rapi.', bullets:['10 AC Timur dipencar 6 bentang & naik +2,60 m tertumpu kolom H-Beam','Lorong Timur 1,95 m di bawah 100% PLONG & 0 beban ke dinding bata','0 pipa di tengah maupun sudut Utara — hanya 2 pipa besar Ø6" sudut belakang','1 pelat rata SR-S1 (20,2 m³) + tepat 2 AC Selatan di bawah kanopi hujan'] },
+      { ch:'1. Eksterior & Sirkulasi', file:'03_selasar_barat_37m_p9_p7.jpg', title:'Selasar Teduh Barat 37,6 m (Anti-Hujan ke P9 & P7)', desc:'Jalur jalan kaki dan loading alat musik sepanjang 37,6 m yang 100% teduh dari hujan lebat Jambi menghubungkan parkir ke P9 dan Backstage P7.', bullets:['Kanopi baja charcoal menerus 37,6 × 1,8 m (tinggi bersih 2,75 m)','Melindungi pintu darurat P9 & pintu servis bongkar-muat Backstage P7','2 pelat beton K-300 SR-B1 & SR-B2 (39,0 m³) rata lantai parkir tahan mobil','Rumah AC Barat 12 unit 2 tingkat rapi berbatas tanaman hijau'] },
+      { ch:'2. Lobby & Fasilitas Lt.1', file:'04_lobby_6m_logo_gbi.jpg', title:'Lobby Utama Airlock (12 × 6 m) & Logo Resmi GBI', desc:'Ruang penyambutan ber-AC yang lapang dengan sumbu simetris dari pintu utama P1 lurus ke Logo Resmi Sinode GBI 3 m.', bullets:['Logo Resmi Sinode GBI proporsi 1:1 diapit 2 pintu masuk ibadah P2','Dilengkapi 2× AC Split 2 PK khusus Lobby & 2 box conduit TV overflow','Pintu Nursery di sisi kanan membuka keluar ke Lobby agar aman','Dapat menampung +80–120 kursi tambahan saat KKR/Natal besar'] },
+      { ch:'2. Lobby & Fasilitas Lt.1', file:'05_lobby_prasasti_mozaik_batu_hidup.jpg', title:'Dinding Prasasti Tanpa Tier "Mozaik Batu Hidup"', desc:'Monumen ucapan syukur seluas 5,95 × 2,50 m di dinding Barat Lobby yang menghargai seluruh donatur secara setara tanpa pangkat/tier.', bullets:['Memuat 256–320+ keping nama laser-etch setara (menjaga kerukunan jemaat)','Sentuhan aksen champagne gold halus tanpa tulisan nominal/pangkat','Bersebelahan langsung dengan pintu SM Kecil P3 & pintu kaca utama P1','2× speaker Lobby Midas M32 menyiarkan audio ibadah hingga depan'] },
+      { ch:'2. Lobby & Fasilitas Lt.1', file:'06_foyer_wc_tv75_tangga_utama.jpg', title:'Foyer Toilet Kompak 1,55 m, TV 75" Kas & Tangga 1,50 m', desc:'Sisi Timur Lobby mengintegrasikan Foyer Toilet kompak 1,55 m persis skala 3D, layar transparansi keuangan gereja 75", dan tangga utama 1,50 m ke lantai atas.', bullets:['Foyer kompak 1,55 m persis 3D: 2 wastafel + cermin backlit + WC 1 ♿ lansia & WC 2','TV Digital 75" menayangkan warta jemaat & laporan kas pembangunan transparan','Tangga Utama lebar 1,50 m (40 anak tangga SNI) berlapis kayu oak anti-slip','Langsung terhubung ke pintu Kantor Gereja & pintu kaca utama P1'] },
+      { ch:'2. Lobby & Fasilitas Lt.1', file:'07_kantor_gereja_master_nvr_14cctv.jpg', title:'Kantor Gereja Timur & Master NVR 14 CCTV PoE', desc:'Ruang administrasi, konseling, & pusat keamanan gereja 4 × 4 m di sisi Timur yang langsung bersebelahan dengan rencana Rumah Gembala Baru.', bullets:['Master NVR 16-Ch PoE (8 TB) + Monitor 32" memantau 14 titik CCTV','Di-mirror langsung ke Studio Multimedia via kabel Cat6A HDMI Extender','AC Split 1 PK hemat daya & sofa konseling nyaman','Bebas bising ibadah dan mudah diakses dari pintu Timur'] },
+      { ch:'3. Ruang Ibadah & Panggung', file:'08_hero_ibadah_utama_470_kursi.jpg', title:'HERO Ruang Ibadah Utama Lt.1 (470 / 537 / 636 Kursi)', desc:'Aula utama 15 × 17,5 m berketinggian plafon 10,5 m dengan tata akustik kayu jati, kursi Chitose hitam chrome, dan 2× TV Relay 65".', bullets:['Kapasitas 470 Nyaman / 537 Natal / 636 (+120 KKR) dengan jarak altar >3 m','2× TV Relay 65" pada tiang K1 & K2 (K2 miring +8° agar jelas dari Nursery)','6× AC Floor Standing 5 PK (30 PK) — nyalakan 2–4 unit saja untuk ibadah rutin','28 Speaker time-aligned (Haas delay) menjamin suara jernih merata'] },
+      { ch:'3. Ruang Ibadah & Panggung', file:'09_panggung_15x6m_edrum_tim_pelayan.jpg', title:'Panggung Rigging 15 × 6 m (+1,02 m) Skala 1:1', desc:'Panggung megah setinggi +1,02 m dengan pemusik rapat di 2 sudut belakang sehingga >48 m² tengah panggung plong untuk WL, singer & penari.', bullets:['LED Videowall 8 × 4,5 m (resolusi tinggi) di atas kisi kayu jati','Drum Elektrik Roland V-Drums (0 shield!) + Bass di sudut kiri belakang','Gitar + Keyboard Dual-Tier di sudut kanan belakang tepat bawah CCTV C02','1 WL + 4 Singers + 4 Penari tampil leluasa di atas panggung +1,02 m'] },
+      { ch:'3. Ruang Ibadah & Panggung', file:'10_pov_pendeta_mimbar_ke_jemaat.jpg', title:'POV Pendeta / WL dari Atas Mimbar ke 2 Lantai Jemaat', desc:'Sudut pandang pengkhotbah melihat tepat 3 blok kursi utuh (0 lorong tengah!) di Lt.1 & Balkon 9 baris secara intim dengan TV Confidence 65" & kamera C01.', bullets:['Tepat 3 blok kursi utuh (Kiri • Tengah • Kanan, 0 lorong tengah!) di Lt.1 & Balkon','TV Confidence 65" di bibir balkon + kamera dome CCTV C01 tepat di bawahnya','4× Under-Balcony + 2× Side + 3× Upper Delay Speakers + 4× AC Ceiling 5 PK','Sisi belakang TV K1/K2 hitam rapi — kaca Nursery & Studio Mulmed terlihat jelas'] },
+      { ch:'3. Ruang Ibadah & Panggung', file:'11_detail_p9_tangga6_subwoofer_ac.jpg', title:'Detail Panggung Barat: Tangga 6-Step, Subwoofer & Tim Live', desc:'Detail rekayasa interior sudut Barat Daya persis 3D: tangga samping 6-step tersembunyi di balik fasad hitam, Subwoofer Dual-18", & tim pujian 1 scene.', bullets:['Tangga samping panggung 6-step SNI (+1,02 m) tertanam di balik fasad hitam list kuningan','Rumah Subwoofer Dual-18" rata di bawah apron panggung ber-grill kain akustik','Tepi pintu darurat P9 kayu jati + AC FSP2 & FSP1 rapi tanpa mengorbankan kursi','Tim pujian & musik live (WL, penari, singers, gitar, keyboard bawah C02) 1 scene!'] },
+      { ch:'4. Balkon & Multimedia', file:'12_balkon_9baris_4ac_ceiling_mulmed.jpg', title:'Balkon 9 Baris Simetris & 4× AC Ceiling 5 PK', desc:'Balkon 165 m² berkapasitas 180–225 kursi dengan 9 undakan 34 cm berpenerangan LED hangat & 4× AC Ceiling Suspended 5 PK.', bullets:['9 baris simetris penuh dengan lampu pijak LED hangat anti-tersandung','4× AC Ceiling Suspended 5 PK (20 PK, daya hembus 10–12 m dingin merata!)','3× Upper Delay Speakers menjamin vokal khotbah sejernih lantai bawah','Kaca panoramik Studio Multimedia (+7,99 m) di sudut kiri atas'] },
+      { ch:'4. Balkon & Multimedia', file:'13_balkon_baris9_belakang_ke_panggung.jpg', title:'Uji Pandang Asli dari Kursi Balkon Baris 9 Paling Belakang', desc:'Pembuktian nyata dari ketinggian +6,80 m dalam susunan 3 blok kursi utuh persis POV 12 (0 lorong tengah!): pandangan 100% bebas halangan ke panggung & LED.', bullets:['Tepat 3 blok kursi utuh (blok tengah menerus 5 kursi, 0 lorong tengah!) sinkron POV 12','Undakan 34 cm staggered menjaga garis pandang 100% bebas halangan kepala','Seluruh panggung 15 m, tangga 6-step, P9, tim pelayan live & LED 8×4,5 m terlihat utuh','Railing kaca tempered transparan aman tanpa memblokir pandangan jemaat'] },
+      { ch:'4. Balkon & Multimedia', file:'14_koridor_datar_balkon_140m.jpg', title:'Koridor Datar Balkon 1,40 m (+6,80 m) Anti-Macet', desc:'Seluruh akses masuk Balkon melewati koridor datar lebar 1,40 m di belakang Baris 9 sehingga bebas antrean & ramah jemaat lansia.', bullets:['Lebar bersih 1,40 m rata lantai marmer dengan garis kuningan penanda tepi','Jemaat dapat langsung menuju blok Timur, Tengah, maupun Barat tanpa memotong kursi','Langsung terhubung ke tangga oak 7-step menuju pintu Ruang Multimedia P5','Terlihat posisi 2 unit AC Ceiling 5 PK & dinding akustik hitam Studio Mulmed'] },
+      { ch:'4. Balkon & Multimedia', file:'15_foyer_lt2_tangga_mulmed_wc_balkon.jpg', title:'Foyer Lt.2: Tangga Mulmed 1,70 m Sejajar WC Balkon', desc:'Area transisi Lt.2 (+6,80 m) yang kotak bersih tanpa lekukan — menyatukan tangga oak Mulmed 1,70 m sejajar lurus dengan WC Balkon anti-rembes.', bullets:['Tangga 7-step diperlebar 1,70 m sejajar dinding WC Balkon (P6c)','WC Balkon dilengkapi waterproofing SikaTop 2 lapis + shaft pipa 40×40 cm','Pintu masuk Studio Mulmed (P5) digeser mundur agar bebas kru operator','Pipa exhaust WC Balkon naik rapi keluar ke fasad Utara'] },
+      { ch:'4. Balkon & Multimedia', file:'16_studio_mulmed_7kru_m32_ke_panggung.jpg', title:'Dalam Studio Multimedia Utuh (+7,99 m • 35,5 m²)', desc:'Ruang kontrol produksi modern 1 ruangan utuh berisi 7 petugas lengkap dengan kaca miring anti-pantul & pandangan plong ke panggung.', bullets:['6 stasiun operator (ProPresenter+C02, Dual-PC, Live H+V, ATEM, Midas M32, DMX) + 1 Supervisor','Layar khusus kamera C02 menampilkan kode tangan WL untuk operator lirik','Dilengkapi 1× AC Inverter 2 PK + 2-in-1 Dehumidifier/HEPA anti-jamur lensa','Selang drain AC & Dehumidifier mengalir gravitasi langsung ke shaft WC Balkon'] },
+      { ch:'5. Nursery, SM & Mezzanine', file:'17_nursery_fullroom_5_kursi_chitose.jpg', title:'Ruang Ibu & Anak / Nursery (2,5 × 5,0 m)', desc:'Ruang khusus ibu menyusui & balita yang nyaman dengan 5 kursi Chitose, kaca kedap suara langsung menghadap TV 65" K2, dan pintu buka keluar.', bullets:['5 kursi Chitose nyaman + area parkir stroller lega di ujung Barat','Pintu P_Nur membuka keluar ke Lobby (0 menabrak kursi!)','Kaca laminated 10 mm lebar 4,6 m plong melihat TV K2 65" & panggung','2× speaker 5" terkoneksi Midas M32 + AC Split 1 PK sendiri'] },
+      { ch:'5. Nursery, SM & Mezzanine', file:'18_sm_kecil_lt1_95m_kedap_suara.jpg', title:'Sekolah Minggu Kecil Lt.1 (9,5 × 5,0 m • STC 56 dB)', desc:'Kelas anak-anak seluas 45,5 m² berkapasitas 54 matras dengan dinding kedap suara penuh sehingga pujian anak tidak bocor ke ibadah dewasa.', bullets:['Dinding penuh s/d dak +3,92 m + Rockwool 5 cm + double gypsum + panel akustik','Pintu solid core dengan drop-seal (isolasi STC 55–58 dB!)','2× AC Split 1,5 PK di dinding kanan + TV 65" + 2× speaker 8"','Total Sekolah Minggu 2 lantai (bersama Mezzanine) mencapai 87,4 m²!'] },
+      { ch:'5. Nursery, SM & Mezzanine', file:'19_koridor_mezzanine_tangga_p10a_p10b.jpg', title:'Bordes & Koridor Bersih Mezzanine (+4,08 m • 1,36 m)', desc:'Akses terpisah di elevasi +4,08 m yang memisahkan tegas pintu Gudang terkunci (P10a) dan pintu Kelas SM Besar (P10b).', bullets:['Koridor khusus lebar 1,36 m langsung dari bordes tangga utama 1,50 m','Pintu Gudang P10a (kiri) terkunci aman — anak remaja 0% lewat gudang!','Pintu kelas SM Besar P10b (ujung depan) berkaca pantau aman & terang','Terlihat sekilas kaca pengaman bordes atas +6,80 m'] },
+      { ch:'5. Nursery, SM & Mezzanine', file:'20_sm_besar_mezzanine_2ac_kanan.jpg', title:'Kelas Sekolah Minggu Besar / Remaja Mezzanine (41,9 m²)', desc:'Ruang kelas SD–Remaja mandiri berkapasitas 35–45 remaja dengan 2 jendela cahaya alami Barat dan 2× AC Inverter di dinding kanan.', bullets:['2× AC Inverter 1,5 PK di pilar padat dinding kanan (hemat ±12 m pipa!)','2 jendela Barat berkaca 10 mm dengan ambang aman 1,25 m anti-jatuh','Dinding kedap suara penuh + Smart TV 65" + Whiteboard 2 m + 2× speaker 8"','Bebas gangguan visual & nyaman untuk kelas pra-remaja / pemuda'] },
+      { ch:'5. Nursery, SM & Mezzanine', file:'21_gudang_rapi_wardrobe_fitting_room.jpg', title:'Gudang Super Rapi (34,5 m²), Wardrobe & Fitting Room', desc:'Gudang logistik ber-AC dry-mode yang tertata dengan 3 zona rak besi terukur, lemari gantung tim tari 4 m, dan ruang ganti bertirai.', bullets:['3 zona rak baja berlabel rapi dengan lorong jalan 1,33–1,78 m plong','Wardrobe gantung kostum Tim Tari sepanjang 4,0 m + garment steamer','Fitting Room 1,4 × 1,38 m bertirai blackout + cermin full-body + bangku','AC 1 PK mode kering (Dry-Mode) mencegah kostum & properti berjamur'] },
+      { ch:'6. Backstage & Potongan 40 m', file:'22_backstage_mode_rias_cctv_timur.jpg', title:'Backstage Mode Rias (Full 15 × 3,5 m • Sudut CCTV)', desc:'Ruang persiapan tim pelayan sepanjang 15 m dilengkapi 3 meja rias lipat, cermin LED 7,6 m, cermin full-body, WC khusus, & pintu loading P7.', bullets:['3 modul meja rias lipat + cermin LED 7,6 m (mulai +1,00 m) + rel stop kontak','WC Backstage di sudut Barat Daya (exhaust ke Selatan) + wastafel di luar','Pintu servis P7 langsung tersambung Selasar Teduh Barat anti-hujan','2× AC Split 2 PK mendinginkan cepat saat ganti kostum & persiapan'] },
+      { ch:'6. Backstage & Potongan 40 m', file:'23_backstage_mode_doa_lesehan_timur.jpg', title:'Backstage Mode Doa Lesehan & Latihan Tari (Dwi-Fungsi!)', desc:'Keunggulan utama desain Backstage: ketiga meja rias dilipat rata dinding (5 cm) sehingga aula 12,6 m langsung lapang untuk doa & latihan tari.', bullets:['Ketiga meja rias terlipat rata ke bawah di bawah rel stop kontak & cermin LED','Karpet doa lesehan panjang nyaman untuk 20–30 pelayan berdoa sebelum ibadah','Dinding ujung Timur polos bersih (0 salib, 0 mimbar) — 100% multifungsi','Siap langsung diubah dari ruang rias ke ruang doa/latihan dalam 1 menit'] },
+      { ch:'6. Backstage & Potongan 40 m', file:'24_potongan_memanjang_40m_semi_2_lantai.jpg', title:'Potongan Memanjang 40 m Fotorealistis — 1 Scene Ibadah Hidup', desc:'Potongan arsitektur fotorealistis penuh merangkum seluruh struktur semi-2 lantai dari Utara ke Selatan dalam satu momen ibadah Minggu yang konsisten dengan POV 01–23.', bullets:['Zona Depan 12 m menumpuk efisien 3 fungsi: SM Kecil & Nursery → Mezzanine SM Besar → Mulmed','Ruang Ibadah 17,5 m berplafon lega +10,50 m + Balkon 9 baris (+4,08→+6,80 m) penuh jemaat','Panggung 6 m (+1,02 m) + tangga 6-step + tim pelayan live & Backstage 3,5 m di ujung Selatan','Terlihat atap pelana 25° & 2 Bak Resapan K-300 SR-B1 & SR-B2 (39,0 m³) di area parkir Barat'] }
+    ];
+
+    const CHAPTERS = [...new Set(SLIDES.map(s => s.ch))];
+    let cur = 0;
+
+    const chBox = document.getElementById('chapters');
+    CHAPTERS.forEach(ch => {
+      const b = document.createElement('button');
+      b.className = 'ch-btn'; b.textContent = ch;
+      b.onclick = () => show(SLIDES.findIndex(s => s.ch === ch));
+      chBox.appendChild(b);
+    });
+
+    const thBox = document.getElementById('thumbs');
+    SLIDES.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.className = 'thumb';
+      div.innerHTML = `<img src="img/${s.file}" loading="lazy" alt="POV ${i+1}"/><span>${String(i+1).padStart(2,'0')}</span>`;
+      div.onclick = () => show(i);
+      thBox.appendChild(div);
+    });
+
+    function show(idx) {
+      cur = (idx + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[cur];
+      document.getElementById('slide-img').src = `img/${s.file}`;
+      document.getElementById('counter').textContent = `POV ${String(cur+1).padStart(2,'0')} / ${SLIDES.length}`;
+      document.getElementById('slide-ch').textContent = s.ch;
+      document.getElementById('slide-title').textContent = `${String(cur+1).padStart(2,'0')}. ${s.title}`;
+      document.getElementById('slide-desc').textContent = s.desc;
+      document.getElementById('slide-bullets').innerHTML = s.bullets.map(b => `<li>${b}</li>`).join('');
+      document.querySelectorAll('.ch-btn').forEach((b, bi) => b.classList.toggle('active', CHAPTERS[bi] === s.ch));
+      document.querySelectorAll('.thumb').forEach((t, ti) => {
+        t.classList.toggle('active', ti === cur);
+        if (ti === cur) t.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+      });
+    }
+
+    document.getElementById('prev').onclick = () => show(cur - 1);
+    document.getElementById('next').onclick = () => show(cur + 1);
+    document.getElementById('btn-info').onclick = () => document.body.classList.toggle('present');
+    document.getElementById('btn-fs').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+      else document.exitFullscreen().catch(()=>{});
+    };
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+      else if (e.key.toLowerCase() === 'i') document.body.classList.toggle('present');
+      else if (e.key.toLowerCase() === 'f') document.getElementById('btn-fs').click();
+    });
+
+
+    let tx = 0;
+    const stg = document.querySelector('.stage');
+    stg.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, { passive:true });
+    stg.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - tx;
+      if (Math.abs(dx) > 45) show(dx < 0 ? cur + 1 : cur - 1);
+    }, { passive:true });
+    show(0);
+  </script>
+
+<a href="index.html" style="position:fixed;bottom:14px;left:14px;z-index:9999;background:rgba(15,23,42,0.92);color:#6ee7b7;border:1.5px solid rgba(16,185,129,0.6);padding:8px 13px;border-radius:999px;font:700 12px/1 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.45);backdrop-filter:blur(8px);">← Menu Utama</a>
+
+</body>
+</html>
